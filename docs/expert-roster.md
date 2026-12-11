@@ -205,3 +205,27 @@ The most widely shared skills, starting with **SK-02 (grade-level content knowle
   - Rewards, monetization and growth features: Child Development Psychologist (CHD-01) must approve, against the ethical design rules (SK-11).
 - **Human sign-off is still required** for legal advice (LEG-01, LEG-02), financial commitments (BUS-02) and anything published to children. Agents advise; people decide.
 - **Possible later additions:** a Data Protection Officer for markets that follow GDPR, a separate translation team for each language, and a Teacher Professional-Development Lead if the school channel grows.
+
+---
+
+## Part 4 — How the team is built in Claude Code
+
+Every role above exists as a Claude Code **project subagent** in `.claude/agents/`, and every skill as a **project skill** in `.claude/skills/<skill-name>/SKILL.md`. Each agent preloads its skills through the `skills:` list in its frontmatter, matching Part 3. See `CLAUDE.md` for how to use the team.
+
+**Two coordinating agents were added on top of the 40 experts (42 agents in total):**
+
+| Agent | Job | Skills |
+|---|---|---|
+| `orchestrator` | Takes any question, decides which experts to bring in, has them work together (in parallel where possible, with the required review gates), and returns one combined answer | SK-40 |
+| `meta-agent` | Creates new agents and skills, improves existing ones, and keeps the team valid and in sync | SK-40, SK-41 |
+
+**Skills added for them:**
+
+| Skill ID | Skill (folder) | What it covers | Used by |
+|---|---|---|---|
+| SK-40 | Team orchestration (`team-orchestration`) | Team directory, routing guide, review gates, collaboration procedure, combined answer format | orchestrator; meta-agent |
+| SK-41 | Agent & skill authoring (`agent-skill-authoring`) | Claude Code subagent and skill formats, team conventions, sync checklist, validator script | meta-agent |
+
+There is also a command, `/ask-experts [question]`, which runs the orchestrator on a question.
+
+**Skill folder names for SK-01 to SK-39:** SK-01 `standards-alignment`, SK-02 `grade-level-content`, SK-03 `item-writing`, SK-04 `misconception-feedback`, SK-05 `passage-authoring`, SK-06 `learning-science`, SK-07 `adaptive-learning-modeling`, SK-08 `psychometrics`, SK-09 `age-appropriate-ux`, SK-10 `game-motivation-design`, SK-11 `ethical-kids-design`, SK-12 `accessibility-wcag`, SK-13 `learning-differences-support`, SK-14 `audio-narration`, SK-15 `visual-character-design`, SK-16 `bias-cultural-review`, SK-17 `ell-localization`, SK-18 `child-privacy-compliance`, SK-19 `copyright-licensing`, SK-20 `security-engineering`, SK-21 `content-data-model`, SK-22 `game-client-development`, SK-23 `backend-api-data`, SK-24 `cloud-devops`, SK-25 `qa-testing`, SK-26 `progress-reporting`, SK-27 `child-playtesting`, SK-28 `market-analysis`, SK-29 `financial-modeling`, SK-30 `parent-educator-marketing`, SK-31 `app-store-compliance`, SK-32 `school-district-sales`, SK-33 `product-roadmapping`, SK-34 `project-delivery`, SK-35 `content-pipeline-ops`, SK-36 `support-data-requests`, SK-37 `ai-content-generation`, SK-38 `child-speech-recognition`, SK-39 `child-wellbeing`.

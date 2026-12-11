@@ -1,0 +1,60 @@
+# LearningGame — project guide for Claude
+
+LearningGame is a game-like learning app for children in **Pre-K through grade 5**. It feels like play but tests and builds grade-level skills in math, science, reading, vocabulary, spelling, grammar and social studies. Parents or teachers choose the grade, and the app adapts to each child.
+
+The project is in the planning stage. So far it holds research (`docs/`) and an AI expert team (`.claude/`) that advises the consultant who runs the project.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `docs/README.md` | Index of the research; start here |
+| `docs/*.md` | Research by topic: standards, math, science, reading, vocabulary, spelling, grammar, social studies, learning science and game design (including COPPA) |
+| `docs/expert-roster.md` | The expert roles, their skills and which agents share each skill |
+| `.claude/agents/` | 42 subagents: 40 experts, the `orchestrator` and the `meta-agent` |
+| `.claude/skills/` | 42 skills: 41 knowledge skills that agents preload, plus the `/ask-experts` command |
+
+## The expert team
+
+- **40 experts** in 7 groups: Education & Curriculum (13), Child Development & Content Integrity (2), Product & Design (6), Technology (9), Legal & Compliance (2), Business, Finance & Marketing (5), Operations (3). See `docs/expert-roster.md` for each role's job.
+- **`orchestrator`** takes any question, picks the experts, runs them (in parallel where it can), settles disagreements, and returns one combined answer.
+- **`meta-agent`** creates new agents and skills, improves existing ones, and keeps the team consistent.
+- Each expert **preloads its skills** through the `skills:` list in its frontmatter, so it starts with that knowledge. Each skill's `Used by:` line lists the agents that load it.
+- Experts **advise**. Advisors (legal, business, child development and similar) can only read and research. Authors can also write files, and engineers can also run commands. Only the orchestrator can call other agents.
+
+## How to use it
+
+- **Ask the whole team:** `/ask-experts What should our MVP include for grades K–2?`
+- **Or name the orchestrator:** "Use the orchestrator to plan our approach to parent consent."
+- **Run a whole session as the orchestrator:** `claude --agent orchestrator`
+- **Ask one expert directly:** "Have the math-education-specialist write 5 grade-3 fraction questions" or `@agent-math-education-specialist …`
+- **Change the team:** "Use the meta-agent to add a Music Education Specialist" or "…to improve the game-designer's instructions."
+
+## Required review gates
+
+The orchestrator adds these automatically, and anyone working directly should do the same:
+- **Content for children:** subject specialist → `assessment-psychometrics-specialist` → `bias-cultural-reviewer` (+ `early-childhood-specialist` for Pre-K–K).
+- **Anything that collects, stores or shares data:** `privacy-compliance-counsel` + `security-engineer`.
+- **Rewards, notifications, monetization, growth:** `child-development-psychologist`.
+
+## Rules for all work in this project
+
+- Ground answers in `docs/` and cite the file. Say when something goes beyond the research or needs checking against current sources.
+- Children's safety, privacy (COPPA, including the 2025 amendments) and learning come before engagement and revenue. No ads to kids, no loot boxes, no guilt mechanics.
+- Legal and financial output is guidance, not professional advice; people make the final decisions.
+- Use only original or verified public-domain content; don't recreate existing games or copy copyrighted text.
+- Tag learning content with skill IDs (`SUBJECT.GRADE.DOMAIN.SKILL`, defined in `docs/standards-frameworks-overview.md`).
+
+## Changing agents or skills
+
+Use the `meta-agent`, or follow `.claude/skills/agent-skill-authoring/SKILL.md` yourself. After any change, run:
+
+```bash
+python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py
+```
+
+Keep the team between 10 and 50 agents, and keep `docs/expert-roster.md`, the orchestrator's team directory (`.claude/skills/team-orchestration/SKILL.md`) and this file in sync.
+
+## Git
+
+Research and team files are pushed to `main` on GitHub (`LHudson1201/LearningGame`).
