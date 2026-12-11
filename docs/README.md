@@ -22,6 +22,7 @@ This folder holds the academic research for a game app that feels like play but 
 | 7 | Grammar & writing conventions | [grammar-and-writing.md](./grammar-and-writing.md) | Parts of speech, sentences, capitalization, punctuation, writing types |
 | 8 | Social studies | [social-studies.md](./social-studies.md) | Civics, geography, economics, history (C3 Framework and the usual "expanding horizons" sequence) |
 | 9 | Learning science & game design | [learning-science-and-game-design.md](./learning-science-and-game-design.md) | Spaced practice, mastery, adaptive difficulty, feedback, design by age, accessibility, COPPA |
+| 10 | Expert roster (agent team) | [expert-roster.md](./expert-roster.md) | 40 expert roles with one-line job descriptions, 39 skills, and which agents share each skill |
 
 ## Key takeaways for the team
 
