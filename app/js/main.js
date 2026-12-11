@@ -4,6 +4,7 @@ import { createStore, STICKERS, STARS_PER_STICKER } from './store.js';
 import { robotSvg, robotName, STYLES, COLORS, colorById } from './robot.js';
 import { showGate } from './gate.js';
 import { isSetUp } from './setup.js';
+import { CONTACT } from './contact.js';
 import { CATEGORIES, categoryById, makeQuestion } from './content/index.js';
 import * as adaptive from './adaptive.js';
 import { GRADES, GRADE_LABEL, makeRng, randInt, roundLength, readsAloudByDefault, isEarly } from './util.js';
@@ -489,12 +490,13 @@ function privacyPage(back) {
     topBar({ back, title: 'Privacy', showParent: false }),
     h('main', { class: 'screen prose' },
       h('h1', {}, 'Privacy notice'),
-      h('p', {}, 'Cosmo\'s Star Academy is made for children in Pre-K through grade 5. Children never sign in and never give us personal information.'),
+      h('p', {}, 'Cosmo\'s Star Academy is made for children in Pre-K through grade 5. Children never sign in, and nothing a child enters in the game is sent to us.'),
       h('h2', {}, 'Grown-up account'),
       h('ul', {},
         h('li', {}, 'A parent or guardian (18 or older) signs in once per device with an email and password or with Google. Our sign-in provider, Supabase, stores the grown-up\'s email address, a protected password and an account role.'),
         h('li', {}, 'With Google sign-in, Google shares the grown-up\'s name, email address and profile picture link with Supabase. We do not show or use the name or picture.'),
-        h('li', {}, 'This device keeps only a "set up" note with the account number and the date. Kid mode never sees the email address or sign-in tokens.')),
+        h('li', {}, 'Supabase also records sign-in events and the grown-up\'s IP address in its logs.'),
+        h('li', {}, 'This device keeps only a "set up" note with the account number and the date. Kid mode does not read the email address or sign-in tokens.')),
       h('h2', {}, 'Children\'s players'),
       h('ul', {},
         h('li', {}, 'A player is a nickname, a grade, a robot (style and color) and progress. They are saved only in this browser on this device (local storage) and are never sent to our servers.'),
@@ -502,7 +504,9 @@ function privacyPage(back) {
         h('li', {}, 'Our web host (Netlify) automatically records the IP address of every device that loads the app, as all websites do. We do not use it to identify anyone.'),
         h('li', {}, 'Read-aloud uses your device\'s built-in voice. Some devices may use their own online voice service; see your device settings.'),
         h('li', {}, 'A grown-up can delete a player or all data at any time on the account page. Clearing your browser data also removes it.')),
-      h('p', { class: 'muted small' }, 'This notice describes the app as built. Have it reviewed by qualified counsel before public launch.'),
+      h('h2', {}, 'Who we are'),
+      h('p', {}, `${CONTACT.name}. ${CONTACT.email ? `Contact: ${CONTACT.email}.` : 'Contact details will be published before launch.'}`),
+      h('p', { class: 'muted small' }, 'Draft notice; to be reviewed by counsel before public launch.'),
       h('button', { class: 'btn secondary', onclick: back }, 'Back'),
     ));
 }

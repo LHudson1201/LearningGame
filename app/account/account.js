@@ -12,6 +12,7 @@ import { robotSvg } from '../js/robot.js';
 import { showGate, passedRecently, clearPass } from '../js/gate.js';
 import { writeSetup, clearSetup } from '../js/setup.js';
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from './config.js';
+import { CONTACT } from '../js/contact.js';
 
 const root = document.getElementById('app');
 const store = createStore();
@@ -293,7 +294,7 @@ function accountHome(user) {
         hasPassword(user) ? h('button', { class: 'btn secondary', onclick: () => withFreshSignIn('change your password', changePassword) }, 'Change password') : null,
         h('button', { class: 'btn secondary', onclick: () => withFreshSignIn('change your email', changeEmail) }, 'Change email'),
         h('button', { class: 'btn secondary', onclick: signOut }, 'Sign out on this device'),
-        h('p', { class: 'muted small' }, 'Delete your account: contact the app owner and ask for your account to be deleted. We delete it by hand and confirm by email. Players on this device are not affected; delete them above.')),
+        h('p', { class: 'muted small' }, `Delete your account: ${CONTACT.email ? `email ${CONTACT.email} from the address you signed up with` : 'contact the app owner (contact details will be published before launch)'}. We delete it by hand and confirm by email. Players on this device are not affected; delete them above.`)),
       privacyBlock(),
     ));
 }
@@ -352,7 +353,8 @@ function privacyBlock() {
       h('li', {}, 'Your account: your email address and a protected password, kept by our sign-in provider (Supabase), plus an account role. With Google, Google also shares your name and profile picture link; we do not use them.'),
       h('li', {}, 'Children: nothing about your child is sent to our servers. Players (nickname, grade, robot, progress) stay in this browser on this device.'),
       h('li', {}, 'This device keeps a "set up" note with your account number, so kid mode can open without signing in. Signing out removes it.'),
-      h('li', {}, 'Our web host (Netlify) records the IP address of devices that load the app. No ads, no analytics, no tracking.')),
+      h('li', {}, 'Supabase records sign-in events and your IP address in its logs. Our web host (Netlify) records the IP address of devices that load the app. No ads, no analytics, no tracking.'),
+      h('li', {}, `Who we are: ${CONTACT.name}. ${CONTACT.email ? `Contact: ${CONTACT.email}.` : 'Contact details will be published before launch.'}`)),
     h('p', { class: 'muted small' }, 'Draft notice; to be reviewed by counsel before public launch.'));
 }
 
@@ -380,7 +382,7 @@ function urlError() {
   if (params.has('code') || desc) history.replaceState(null, '', HERE);
 }
 
-function boot() {
+async function boot() {
   if (!globalThis.supabase || typeof globalThis.supabase.createClient !== 'function') {
     mount(root, topBar(), h('main', { class: 'screen center' }, h('h1', {}, 'Sign-in could not load'),
       h('p', {}, 'Please check the internet connection and reload this page.'),
@@ -399,6 +401,9 @@ function boot() {
     const redraw = event === 'PASSWORD_RECOVERY' || (event === 'SIGNED_IN' && shown === 'out' && !quiet) || (event === 'SIGNED_OUT' && shown === 'in');
     if (redraw) setTimeout(render, 0);
   });
+  // Let supabase-js finish reading any ?code= from a Google, confirm-email or reset link
+  // before the URL is cleaned; cleaning it first would break those sign-ins.
+  try { await sb.auth.initialize(); } catch { /* shown as signed out */ }
   urlError();
   render();
 }

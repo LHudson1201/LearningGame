@@ -15,7 +15,8 @@ export const ACCOUNT_CSP = `${BASE}; connect-src 'self' https://theaohgwehultqzp
 
 export function start(port = PORT) {
   const server = createServer(async (req, res) => {
-    let path = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+    let path;
+    try { path = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
     if (path.endsWith('/')) path += 'index.html';
     const file = normalize(join(ROOT, path));
     if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
@@ -28,7 +29,7 @@ export function start(port = PORT) {
       res.writeHead(404, { 'Content-Type': 'text/plain' }).end('Not found');
     }
   });
-  return new Promise((resolve) => server.listen(port, () => resolve(server)));
+  return new Promise((resolve) => server.listen(port, '127.0.0.1', () => resolve(server)));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

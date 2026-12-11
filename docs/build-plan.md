@@ -47,7 +47,8 @@ First launch ──> Grown-ups: sign in / create account (email+password or Goog
 - Live sign-in has not been tested against the real Supabase project (the build environment cannot reach it). Test every flow on a deploy preview.
 - The owner runs `supabase/sql/001_profiles.sql` and the RLS denial tests.
 - Check how Netlify applies the per-path headers on a deploy preview.
-- Publish a support contact for account deletion.
+- Fill in `app/js/contact.js` (operator name, email, address, phone for the COPPA notice and account deletion), and set log retention periods for Netlify and Supabase in the privacy notice.
+- In Supabase, turn on Secure password change and Secure email change (`supabase/README.md`).
 - Required reviews below, and counsel review of the privacy notice.
 
 **Sign-in gates the app (ADR 0007)**

@@ -1,5 +1,5 @@
 -- 001_profiles.sql: grown-up profiles with a role, row level security and a role guard.
--- ADR 0002. Run ONCE by the project owner in the Supabase dashboard: SQL Editor, paste, Run.
+-- ADR 0002. Safe to re-run. Run by the project owner in the Supabase dashboard: SQL Editor, paste, Run.
 -- It is not run by the app or by Netlify. The app never uses a secret or service_role key.
 --
 -- Tested on a stand-in PostgreSQL 16 on 2026-12-11. Before calling it accepted, run the denial
@@ -12,7 +12,7 @@
 begin;
 
 -- 1. Table: one row per grown-up account. Minimal on purpose: no email, no name.
-create table public.profiles (
+create table if not exists public.profiles (
   id         uuid primary key references auth.users (id) on delete cascade,
   role       text not null default 'user' check (role in ('user', 'super_admin')),
   created_at timestamptz not null default now()
@@ -25,6 +25,7 @@ revoke all on table public.profiles from anon, authenticated;
 grant select on table public.profiles to authenticated;
 
 -- 3. The only policy: a signed-in user can read their own row.
+drop policy if exists "profiles: read own row" on public.profiles;
 create policy "profiles: read own row"
   on public.profiles
   for select
@@ -48,6 +49,7 @@ $$;
 
 revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
+drop trigger if exists on_auth_user_created on auth.users;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
@@ -72,8 +74,12 @@ begin
 end;
 $$;
 
+drop trigger if exists profiles_role_guard on public.profiles;
 create trigger profiles_role_guard
   before insert or update on public.profiles
   for each row execute function public.prevent_role_change_via_api();
+
+-- 6. Backfill: accounts created before this script get a profile (role 'user').
+insert into public.profiles (id) select id from auth.users on conflict (id) do nothing;
 
 commit;

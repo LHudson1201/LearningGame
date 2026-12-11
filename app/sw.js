@@ -1,7 +1,7 @@
 // Service worker: caches the kids' game so it works offline after the first visit.
 // Bump VERSION whenever any file changes; tests check that every kids' file is listed.
 // The grown-ups account page (account/) is never cached: it always goes to the network.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `cosmo-${VERSION}`;
 const ACCOUNT_PATH = new URL('./account/', self.location.href).pathname;
 const FILES = [
@@ -19,6 +19,7 @@ const FILES = [
   './js/robot.js',
   './js/gate.js',
   './js/setup.js',
+  './js/contact.js',
   './js/content/index.js',
   './js/content/bank.js',
   './js/content/math.js',
@@ -49,7 +50,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith(ACCOUNT_PATH)) {
+  if (url.pathname.startsWith(ACCOUNT_PATH) || url.pathname === ACCOUNT_PATH.slice(0, -1)) {
     // Network only. Offline, show a short note instead of a browser error.
     event.respondWith(fetch(req).catch(() => new Response(
       'You are offline. The grown-ups account page needs the internet. Kid mode still works offline.',
