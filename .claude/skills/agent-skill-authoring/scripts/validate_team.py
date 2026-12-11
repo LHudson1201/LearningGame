@@ -14,6 +14,9 @@ SKILLS = ROOT / ".claude" / "skills"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 ORCH_SKILL = "team-orchestration"
 COORDINATORS = {"orchestrator", "meta-agent"}
+KNOWLEDGE = ROOT / "knowledge"
+MODELS = {"opus", "sonnet", "haiku"}
+BRAINS_DOC = ROOT / "docs" / "agent-brains.md"
 
 errors, warnings = [], []
 
@@ -69,6 +72,7 @@ for f in sorted(SKILLS.glob("*/SKILL.md")):
 
 # ---- agents
 agents = {}
+personas = {}
 desc_chars = 0
 for f in sorted(AGENTS.glob("*.md")):
     fm, body = parse_frontmatter(f)
@@ -104,7 +108,22 @@ for f in sorted(AGENTS.glob("*.md")):
         if str(skills[s]["fm"].get("disable-model-invocation", "")).lower() in ("true", "yes", "on", "1"):
             errors.append(f"{f}: preloads '{s}', which sets disable-model-invocation (can't be preloaded)")
         skills[s]["preloaded_by"].add(name)
-    agents[name] = dict(path=f, skills=sk)
+    model = str(fm.get("model", ""))
+    if model not in MODELS:
+        errors.append(f"{f}: model must be one of {sorted(MODELS)} (got '{model}')")
+    if not (KNOWLEDGE / name / "README.md").is_file():
+        errors.append(f"{f}: missing knowledge folder README at knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        errors.append(f"{f}: system prompt doesn't tell the agent to read knowledge/{name}/")
+    m = re.search(r"Your name is \*\*([^*]+)\*\*", body)
+    persona = m.group(1).strip() if m else None
+    if not persona:
+        errors.append(f"{f}: missing personality section ('Your name is **Name**')")
+    elif persona in personas:
+        errors.append(f"{f}: persona name '{persona}' already used by {personas[persona]}")
+    else:
+        personas[persona] = name
+    agents[name] = dict(path=f, skills=sk, model=model, persona=persona)
 
 # ---- cross-checks
 for name, s in skills.items():
@@ -130,6 +149,21 @@ if ORCH_SKILL in skills:
             errors.append(f"{ORCH_SKILL}: team directory is missing agent '{name}'")
 else:
     errors.append(f"missing skill '{ORCH_SKILL}'")
+
+if KNOWLEDGE.is_dir():
+    for d in sorted(p for p in KNOWLEDGE.iterdir() if p.is_dir()):
+        if d.name not in agents:
+            warnings.append(f"{d}: knowledge folder has no matching agent")
+if BRAINS_DOC.is_file():
+    brains = BRAINS_DOC.read_text(encoding="utf-8")
+    for name, a in agents.items():
+        row = next((l for l in brains.splitlines() if l.startswith("|") and f"`{name}`" in l), None)
+        if row is None:
+            errors.append(f"docs/agent-brains.md: no row for agent '{name}'")
+        elif f"| {a['model']} |" not in row or (a["persona"] and a["persona"] not in row):
+            errors.append(f"docs/agent-brains.md: row for '{name}' doesn't match its model ({a['model']}) or name ({a['persona']})")
+else:
+    errors.append("missing docs/agent-brains.md")
 
 n = len(agents)
 if not 10 <= n <= 50:

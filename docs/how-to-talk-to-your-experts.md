@@ -117,7 +117,19 @@ It updates the agent and skill files, keeps `docs/expert-roster.md`, the orchest
 
 ---
 
+## 5. Teaching an expert something new
+
+Each agent reads its own **knowledge folder** before every answer: `knowledge/<agent-name>/`. Add a file there to give that one expert project-specific knowledge, for example:
+- `knowledge/privacy-compliance-counsel/2027-01-10-consent-flow-draft.md`
+- `knowledge/math-education-specialist/district-pacing-guide.md`
+- `knowledge/orchestrator/decisions.md`, a running list of decisions you've made, so combined answers respect them
+
+Each folder's `README.md` says what belongs there. Research that everyone needs goes in `docs/`. Never put children's or parents' personal data, passwords or keys in these folders.
+
+---
+
 ## Good to know
+- **Names:** each expert has a first name and personality (Atlas the orchestrator, Theo for math, Catherine for privacy…) and signs answers with it. You still call them by agent name. The full list is in `docs/agent-brains.md`.
 - **Cost and time:** orchestrator questions run several agents, so they take longer and use more of your plan than asking one expert. Ask one expert when one expert will do.
 - **Experts advise; you decide.** Legal and financial answers are guidance, not professional advice.
 - **Answers are grounded in `docs/`.** Experts cite the research files and say when something needs checking against current sources.

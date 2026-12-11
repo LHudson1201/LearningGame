@@ -13,6 +13,8 @@ The project is in the planning stage. So far it holds research (`docs/`) and an 
 | `docs/expert-roster.md` | The expert roles, their skills and which agents share each skill |
 | `.claude/agents/` | 42 subagents: 40 experts, the `orchestrator` and the `meta-agent` |
 | `.claude/skills/` | 42 skills: 41 knowledge skills that agents preload, plus the `/ask-experts` command |
+| `knowledge/<agent-name>/` | Each agent's own knowledge folder; the agent reads it before every answer. Its `README.md` says what belongs there |
+| `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and why, plus its name, voice and working style |
 
 ## The expert team
 
@@ -20,6 +22,9 @@ The project is in the planning stage. So far it holds research (`docs/`) and an 
 - **`orchestrator`** takes any question, picks the experts, runs them (in parallel where it can), settles disagreements, and returns one combined answer.
 - **`meta-agent`** creates new agents and skills, improves existing ones, and keeps the team consistent.
 - Each expert **preloads its skills** through the `skills:` list in its frontmatter, so it starts with that knowledge. Each skill's `Used by:` line lists the agents that load it.
+- Each agent has a **brain** (model): opus for deep strategy, legal and finance judgment and the orchestrator (7 agents); sonnet for most specialist work (33); haiku for fast lookups and checklists (2). See `docs/agent-brains.md`.
+- Each agent has a **personality**: a first name (the orchestrator is Atlas, the math specialist is Theo), a voice and a working style. Personality changes tone only, never facts or safety rules. You still call agents by their agent name.
+- Each agent **reads its knowledge folder** (`knowledge/<agent-name>/`) before every answer. To teach an expert something project-specific (a decision, a contract, a standards document), drop the file in its folder. Never put children's or parents' personal data, passwords or keys there.
 - Experts **advise**. Advisors (legal, business, child development and similar) can only read and research. Authors can also write files, and engineers can also run commands. Only the orchestrator can call other agents.
 
 ## How to use it
@@ -54,7 +59,7 @@ Use the `meta-agent`, or follow `.claude/skills/agent-skill-authoring/SKILL.md` 
 python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py
 ```
 
-Keep the team between 10 and 50 agents, and keep `docs/expert-roster.md`, the orchestrator's team directory (`.claude/skills/team-orchestration/SKILL.md`) and this file in sync.
+Keep the team between 10 and 50 agents, and keep `docs/expert-roster.md`, `docs/agent-brains.md`, the `knowledge/` folders, the orchestrator's team directory (`.claude/skills/team-orchestration/SKILL.md`) and this file in sync.
 
 ## Git
 
