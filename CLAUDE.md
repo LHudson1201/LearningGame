@@ -2,7 +2,7 @@
 
 LearningGame is a game-like learning app for children in **Pre-K through grade 5**. It feels like play but tests and builds grade-level skills in math, science, reading, vocabulary, spelling, grammar and social studies. Parents or teachers choose the grade, and the app adapts to each child.
 
-The project is in the planning stage. So far it holds research (`docs/`) and an AI expert team (`.claude/`) that advises the consultant who runs the project.
+The project holds research (`docs/`), an AI expert team (`.claude/`) that advises the consultant who runs the project, and the first version of the app: **Cosmo's Star Academy**, a space-themed, installable web app (PWA) in `app/`, deployed on Netlify. See `docs/app.md`.
 
 ## Where things are
 
@@ -15,6 +15,10 @@ The project is in the planning stage. So far it holds research (`docs/`) and an 
 | `.claude/skills/` | 42 skills: 41 knowledge skills that agents preload, plus the `/ask-experts` command |
 | `knowledge/<agent-name>/` | Each agent's own knowledge folder; the agent reads it before every answer. Its `README.md` says what belongs there |
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and why, plus its name, voice and working style |
+| `app/` | The PWA: `index.html`, `css/`, `js/` (screens, adaptive engine, on-device storage), `js/content/` (question generators and banks per subject), `sw.js`, `manifest.webmanifest`, `icons/` |
+| `tests/`, `scripts/` | Unit tests (`npm test`), local server (`npm start`), browser smoke test (`npm run smoke`), icon renderer |
+| `netlify.toml` | Netlify config: publishes `app/`, runs the tests, sets security headers |
+| `docs/app.md` | How the app works, how difficulty adapts, and how to deploy it |
 
 ## The expert team
 
@@ -50,6 +54,13 @@ The orchestrator adds these automatically, and anyone working directly should do
 - Legal and financial output is guidance, not professional advice; people make the final decisions.
 - Use only original or verified public-domain content; don't recreate existing games or copy copyrighted text.
 - Tag learning content with skill IDs (`SUBJECT.GRADE.DOMAIN.SKILL`, defined in `docs/standards-frameworks-overview.md`).
+
+## Working on the app
+
+- Plain HTML, CSS and ES modules; no build step and no runtime dependencies. Keep it that way unless the team agrees otherwise.
+- Never add analytics, ads, third-party scripts, fonts, outside links or network calls. `tests/app.test.js` enforces this.
+- New questions go in `app/js/content/`, tagged with skill IDs. They go through the content review gate above before release.
+- After changing files in `app/`, run `npm test`, bump `VERSION` in `app/sw.js`, and list any new file in its `FILES` (a test checks this).
 
 ## Changing agents or skills
 

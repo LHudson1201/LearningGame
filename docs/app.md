@@ -1,0 +1,81 @@
+# The app: Cosmo's Star Academy (PWA)
+
+A space-themed learning game for Pre-K through grade 5 that you can install on a phone or tablet. It is a static
+Progressive Web App in `app/` and is deployed on Netlify. "Cosmo's Star Academy" is a working name; check the name and
+trademark (`ip-contracts-counsel`) before launch.
+
+## What a child sees
+
+| Destination | Subject | What it practices (by grade, levels 1–5) | Research |
+|---|---|---|---|
+| 🪐 Number Planet | Math | counting, shapes → facts → place value, money → ×/÷, fractions, area → multi-digit, decimals, volume | `docs/math.md` |
+| 🌙 Story Moon | Reading | rhymes, first sounds, read-aloud stories → original passages with detail, vocabulary, inference and author's-purpose questions | `docs/reading-*.md` |
+| ☄️ Word Comet | Vocabulary | naming, colors, categories → opposites, synonyms, prefixes → roots, idioms, figurative language, transition words | `docs/vocabulary.md` |
+| 🛰️ Spelling Station | Spelling | letters and first sounds → CVC, digraphs, CVCe → vowel teams → suffix rules, homophones → -tion, roots, schwa | `docs/spelling.md` |
+| 🔭 Discovery Planet | Science | living things, senses, weather → NGSS topics per grade, with misconception-based wrong answers | `docs/science.md` |
+
+- A **mission** is 5 questions (Pre-K/K), 8 (grades 1–2) or 10 (grades 3–5).
+- A wrong answer gives a **hint and a second try**, then shows the answer with an explanation. There are no timers, lives or streak penalties.
+- Each correct answer earns a ⭐. Every 10 stars unlocks a space **sticker**. After 3 missions Cosmo suggests a stretch break.
+- Questions are **read aloud** automatically for Pre-K to grade 2 (🔊 replays them at any grade) using the device's built-in voice.
+- Every question carries a skill ID such as `MATH.G3.MULTIPLY_FACTS` (see `docs/standards-frameworks-overview.md`).
+
+## How it gets harder or easier (`app/js/adaptive.js`)
+
+Each player has a rating per destination, from 1.0 to 5.99. Its whole number is the level (1–5) inside the chosen grade.
+
+| Event | Change |
+|---|---|
+| Right on the first try | +0.2 |
+| Right after a hint | +0.05 |
+| Missed twice | −0.6 |
+| Review question (one level below, about 20% of questions) | counts only if missed (−0.3) |
+
+The rating settles where a child gets about 75% right on the first try, and about 80–85% right overall with second tries and review questions. That is close to the 85% target in `docs/learning-science-and-game-design.md`. Leveling up shows a "Rocket boost!" At level 5 with 85% or more right over the last 20 answers, the Grown-ups area suggests trying the next grade. At level 1 with under 50% right, it suggests the grade below. A grown-up makes the change.
+
+## Privacy and safety by design
+
+- No accounts, server, analytics, ads, third-party scripts, fonts or outside links. Tests fail if any of these appear.
+- Players are a nickname, an avatar and a grade, stored only in the browser (localStorage). Grown-ups can delete one player or all data.
+- Settings, grade changes and deletion sit behind a **grown-ups gate** (a multiplication question).
+- Strict security headers (Content-Security-Policy and others) are set in `netlify.toml`.
+- Before launch, the review gates in `CLAUDE.md` still apply: privacy counsel plus security, child development for rewards, and subject → psychometrics → bias review for the question banks.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `app/index.html`, `app/css/styles.css` | Page shell and styles (mobile first, large tap targets, reduced-motion support) |
+| `app/js/main.js` | Screens: players, star map, missions, mission end, sticker book, grown-ups gate and area, privacy |
+| `app/js/adaptive.js` | Difficulty engine |
+| `app/js/store.js` | On-device storage |
+| `app/js/content/*.js` | Question generators and banks for the five destinations |
+| `app/sw.js`, `app/manifest.webmanifest`, `app/icons/` | Offline support, install details and icons |
+| `tests/` | Unit tests: every destination × grade × level, the engine, storage, the offline file list, privacy rules |
+| `scripts/` | `serve.mjs` (local server), `smoke.mjs` (browser test of a full play-through), `make-icons.mjs` |
+
+## Run it locally
+
+```bash
+npm test
+```
+
+```bash
+npm start
+```
+
+Then open http://localhost:8080. `npm run smoke` plays three missions in a headless phone browser (it needs Playwright).
+
+## Deploy on Netlify (one-time setup)
+
+1. Sign in at netlify.com and choose **Add new site → Import an existing project → GitHub**.
+2. Pick the `LearningGame` repository and the `main` branch.
+3. Netlify reads `netlify.toml`, so leave the build settings as they are (publish directory `app`, build command `npm test`).
+4. Click **Deploy**. Every push to `main` then redeploys, and a failing test stops a broken deploy.
+5. Optional: set a custom domain under **Domain management**. HTTPS is automatic, and a PWA needs it.
+
+To install on a phone, open the site and then:
+- **Android (Chrome):** tap **Install app**, or use the menu → **Add to Home screen**.
+- **iPhone/iPad (Safari):** tap Share → **Add to Home Screen**.
+
+After any change to files in `app/`, bump `VERSION` in `app/sw.js` so installed copies pick up the update.

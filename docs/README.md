@@ -25,6 +25,7 @@ This folder holds the academic research for a game app that feels like play but 
 | 10 | Expert roster (agent team) | [expert-roster.md](./expert-roster.md) | 40 expert roles with one-line job descriptions, 39 skills, and which agents share each skill; Part 4 explains how the team is built in `.claude/` (see also `CLAUDE.md`) |
 | 11 | How to talk to your experts | [how-to-talk-to-your-experts.md](./how-to-talk-to-your-experts.md) | Example prompts for the orchestrator, asking one expert, asking the whole team, changing the team |
 | 12 | Agent brains & personalities | [agent-brains.md](./agent-brains.md) | Each agent's model (opus, sonnet or haiku) and why, its name, voice and working style; knowledge folders |
+| 13 | The app (PWA) | [app.md](./app.md) | Cosmo's Star Academy: the five space destinations, how difficulty adapts, privacy by design, file map, running locally and deploying on Netlify |
 
 ## Key takeaways for the team
 
