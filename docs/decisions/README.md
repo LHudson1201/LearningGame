@@ -14,7 +14,7 @@ Each file records one architecture or policy decision: the context, the options,
 | [0006](./0006-self-host-pinned-supabase-js.md) | Self-host a pinned supabase-js build in the grown-ups area only; no CDN | Proposed (reviewed) | 2026-12-11 |
 | [0007](./0007-sign-in-gates-the-app.md) | A grown-up sign-in gates the app; kid mode then runs offline without a login and is never interrupted mid-mission | Proposed (reviewed) | 2026-12-11 |
 | [0008](./0008-child-profiles-storage.md) | Child profiles stay on the device in Phase 2; Supabase storage only after counsel approves consent (RLS sketch included) | Proposed (reviewed; Option A recommended) | 2026-12-11 |
-| [0009](./0009-kid-built-robot-avatar.md) | Kids build their own robot avatar: Boy / Girl style (+ suggested "Just a robot") and color | Proposed (reviewed) | 2026-12-11 |
+| [0009](./0009-kid-built-robot-avatar.md) | Kids build their own robot avatar: "Boy robot" / "Girl robot" / "Just a robot" style and color | Proposed (reviewed) | 2026-12-11 |
 | [0010](./0010-original-robot-design-not-astro-bot.md) | An original robot-astronaut design built on Cosmo, not a copy of Astro Bot | Proposed (reviewed) | 2026-12-11 |
 
 All ten are **Proposed**: the owner must accept them before Phase 2 of [`docs/build-plan.md`](../build-plan.md) starts. Open questions are listed in each ADR and in the build plan.

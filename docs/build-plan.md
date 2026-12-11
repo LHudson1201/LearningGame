@@ -34,9 +34,9 @@ First launch ──> Grown-ups: sign in / create account (email+password or Goog
 
 **Owner tasks** (none of these values go in the repo except the URL and publishable key):
 1. Create a Supabase project (choose region); turn on MFA for your Supabase dashboard account.
-2. Confirm the project uses **asymmetric JWT signing keys** and **publishable/secret API keys**; note the project URL and publishable key. Don't copy the secret key anywhere.
+2. Confirm the project uses **asymmetric JWT signing keys** and **publishable/secret API keys**; the project URL is `https://theaohgwehultqzpbvmg.supabase.co` (recorded 2026-12-11); note the publishable key when the build starts. Don't copy the secret key anywhere.
 3. Auth settings: Site URL = production URL; redirect allow list (exact `/account/` and `/account/reset-password.html` for production and `http://localhost:8080`); email confirmation on; JWT expiry ≤ 1 h; custom SMTP; email templates in plain, friendly parent language.
-4. Google Cloud: OAuth consent screen (app name, support email, privacy policy URL), Web OAuth client with origins = production + localhost, redirect URI = `https://<project-ref>.supabase.co/auth/v1/callback`; paste client ID/secret into Supabase → Providers → Google.
+4. Google Cloud: OAuth consent screen (app name, support email, privacy policy URL), Web OAuth client with origins = production + localhost, redirect URI = `https://theaohgwehultqzpbvmg.supabase.co/auth/v1/callback`; paste client ID/secret into Supabase → Providers → Google.
 5. Netlify env vars: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`.
 6. Decide the open questions below.
 
@@ -55,7 +55,7 @@ First launch ──> Grown-ups: sign in / create account (email+password or Goog
 - Account page explains that children's data stays on this device and offers delete.
 
 **Robot avatar builder (ADR 0009) and art (ADR 0010)**
-- Kid mode: Style (**Boy**, **Girl**, and, if the owner agrees, **"Just a robot"**) → Color (8 swatches, named aloud, with a pattern cue) → Done; "Surprise me!" button; change any time, free.
+- Kid mode: Style (**Boy robot**, **Girl robot**, **Just a robot**) → Color (8 swatches, named aloud, with a pattern cue) → Done; "Surprise me!" button; change any time, free.
 - Pre-K/K: tap only, picture choices, everything read aloud, one decision per screen, live preview.
 - All colors for all styles; no stereotyped style differences; reviewed by `bias-cultural-reviewer`.
 - Extras (helmet, antenna, visor) **not in Phase 2**; add one category later only if playtests and reviewers agree it stays simple.
@@ -110,7 +110,7 @@ The ADRs were reviewed (see `docs/decisions/README.md`). Changes that affect thi
 - **Art:** an original robot built on Cosmo, with amber eyes and an egg body in every color. Run a trademark search on "Cosmo" (Cozmo risk) before launch.
 
 ## Open questions for the owner
-1. Supabase project URL and region; plan (free vs paid affects SMTP limits, leaked-password protection, log retention).
+1. ~~Supabase project URL~~ `https://theaohgwehultqzpbvmg.supabase.co` (given 2026-12-11). Still open: region; plan (free vs paid affects SMTP limits, leaked-password protection, log retention).
 2. Google Cloud OAuth client: who owns it; production domain (custom domain or `*.netlify.app`).
 3. Is a server-only secret ever acceptable? Supabase secret key: **no** (ADR 0004). Phase 3 needs an AI provider key and a GitHub token, which are different secrets; confirm they're acceptable in Netlify env vars.
 4. Account deletion without a secret key: SQL function (option A) or owner deletes by hand (option B)?
@@ -118,7 +118,7 @@ The ADRs were reviewed (see `docs/decisions/README.md`). Changes that affect thi
 6. Do deploy previews need login? (Recommended: no, keep the redirect allow list exact.)
 7. Same-site paths now and a separate `account.` origin later, or a separate origin from the start?
 8. Child profiles: on the device (recommended, ADR 0008 A) or in Supabase (B, after counsel)?
-9. Avatar: add a third "Just a robot" style? Any extras in the first version? (Recommended: yes; none.)
+9. Avatar: ~~add a third "Just a robot" style?~~ Yes, decided 2026-12-11. Any extras in the first version? (Recommended: none.)
 10. A "try one mission" demo before sign-in, for families and app-store reviewers?
 11. Approve the original Cosmo design direction instead of an Astro Bot look-alike (ADR 0010).
 

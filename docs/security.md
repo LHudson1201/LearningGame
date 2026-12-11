@@ -88,7 +88,7 @@ Children's personal information is **not** sent to any server in Phases 2–3. C
 - Google OAuth client secret: only in the Supabase dashboard.
 - Phase 3 secrets (AI provider key, GitHub token): only in Netlify environment variables scoped to Functions; separate ADR; rotation procedure; never in the repo, knowledge folders or chat.
 
-**Browser hardening (ADR 0005):** keep the current headers in `netlify.toml` for `/*`. For `/account/*` and `/admin/*` only, extend `connect-src` with `https://<project-ref>.supabase.co`. Keep `frame-ancestors 'none'`, `form-action 'self'`, `Referrer-Policy: no-referrer`.
+**Browser hardening (ADR 0005):** keep the current headers in `netlify.toml` for `/*`. For `/account/*` and `/admin/*` only, extend `connect-src` with `https://theaohgwehultqzpbvmg.supabase.co`. Keep `frame-ancestors 'none'`, `form-action 'self'`, `Referrer-Policy: no-referrer`.
 
 **Child data minimization (ADRs 0008, 0009):** nickname, grade, avatar enum codes and progress only; on the device; no photos, real names, birthdates, ages, voice or location; avatar settings are codes, not images.
 

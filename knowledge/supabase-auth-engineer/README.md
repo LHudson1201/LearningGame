@@ -6,6 +6,7 @@
 
 | File | What it summarizes |
 |---|---|
+| `project-settings.md` | This project's public Supabase settings: project URL, Google redirect URI, CSP origin (no secrets) |
 | `01-auth-overview-and-sessions.md` | Supabase Auth overview: access and refresh tokens, sessions, rate limits, email/SMTP |
 | `02-password-auth.md` | Email and password: `signUp`, `signInWithPassword`, `signOut`, `resetPasswordForEmail`, `updateUser` |
 | `03-google-sign-in.md` | Login with Google: `signInWithOAuth({ provider: 'google' })`, Google Cloud setup, redirect URLs on Netlify |
