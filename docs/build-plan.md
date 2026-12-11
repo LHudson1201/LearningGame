@@ -45,7 +45,7 @@ First launch ──> Grown-ups: sign in / create account (email+password or Goog
 ## Phase 2: sign-in gate, child profiles, kid mode, robot avatars
 **Status (2026-12-11): built.** See `docs/app.md`. The tests (`npm test`) and the browser smoke test pass. **Still open before release:**
 - Live sign-in has not been tested against the real Supabase project (the build environment cannot reach it). Test every flow on a deploy preview.
-- The owner runs `supabase/sql/001_profiles.sql` and the RLS denial tests.
+- ~~The owner runs `supabase/sql/001_profiles.sql`~~ Done on the production project (2026-12-11). Still to do: run the RLS denial tests and record the results.
 - Check how Netlify applies the per-path headers on a deploy preview.
 - Fill in `app/js/contact.js` (operator name, email, address, phone for the COPPA notice and account deletion), and set log retention periods for Netlify and Supabase in the privacy notice.
 - In Supabase, turn on Secure password change and Secure email change (`supabase/README.md`).
