@@ -28,6 +28,7 @@ The project is in the planning stage. So far it holds research (`docs/`) and an 
 - **Or name the orchestrator:** "Use the orchestrator to plan our approach to parent consent."
 - **Run a whole session as the orchestrator:** `claude --agent orchestrator`
 - **Ask one expert directly:** "Have the math-education-specialist write 5 grade-3 fraction questions" or `@agent-math-education-specialist …`
+- **More examples:** see `docs/how-to-talk-to-your-experts.md`.
 - **Change the team:** "Use the meta-agent to add a Music Education Specialist" or "…to improve the game-designer's instructions."
 
 ## Required review gates

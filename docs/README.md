@@ -23,6 +23,7 @@ This folder holds the academic research for a game app that feels like play but 
 | 8 | Social studies | [social-studies.md](./social-studies.md) | Civics, geography, economics, history (C3 Framework and the usual "expanding horizons" sequence) |
 | 9 | Learning science & game design | [learning-science-and-game-design.md](./learning-science-and-game-design.md) | Spaced practice, mastery, adaptive difficulty, feedback, design by age, accessibility, COPPA |
 | 10 | Expert roster (agent team) | [expert-roster.md](./expert-roster.md) | 40 expert roles with one-line job descriptions, 39 skills, and which agents share each skill; Part 4 explains how the team is built in `.claude/` (see also `CLAUDE.md`) |
+| 11 | How to talk to your experts | [how-to-talk-to-your-experts.md](./how-to-talk-to-your-experts.md) | Example prompts for the orchestrator, asking one expert, asking the whole team, changing the team |
 
 ## Key takeaways for the team
 
