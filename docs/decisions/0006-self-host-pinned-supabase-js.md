@@ -23,6 +23,11 @@ The app has no build step and no runtime dependencies (`CLAUDE.md`, "Working on 
 - One third-party file in the site, reviewed and pinned. Vendor-risk entry in `docs/security.md`.
 - The "no runtime dependencies" rule in `CLAUDE.md` gets a named exception when Phase 2 is approved.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Accepted by security without changes. Supply-chain risk for the self-hosted copy is added to the threat list.
+
 ## Sources
 - supabase-js: https://github.com/supabase/supabase-js
 - `docs/app.md`; `netlify.toml`

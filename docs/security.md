@@ -59,11 +59,21 @@ Children's personal information is **not** sent to any server in Phases 2–3. C
 | T11 | Child reaches sign-in, Google sign-in or grown-up screens | Kid mode | Sign-in only at first launch (grown-up) and behind the grown-ups gate; no prompts in kid screens; re-sign-in for destructive actions (ADR 0007) | child-ux-designer |
 | T12 | Service worker caches authenticated pages or API data | `sw.js` | Network-only for `/account/`, `/admin/`, `/.netlify/functions/`, Supabase | game-client-engineer |
 | T13 | Personal data pasted into admin chat sent to an AI provider | Phase 3 | Policy + UI warning; no data access from chat Functions; provider terms reviewed | privacy-compliance-counsel |
-| T14 | "Approve changes" abused to push code | Phase 3 | super_admin only, `getUser` re-check, MFA (recommended), audit log, changes go through PR review, least-privilege GitHub token | security-engineer |
+| T14 | "Approve changes" abused to push code | Phase 3 | super_admin only, `getUser` re-check, MFA (required, ADR 0002 review), audit log, changes go through PR review, least-privilege GitHub token | security-engineer |
 | T15 | Supabase/Google/Netlify vendor incident | Vendors | Vendor review (§7); incident plan (§9) | security-engineer |
 | T16 | Child locked out or interrupted when the session expires offline | Kid mode | Kid mode needs no session or network; never interrupt a mission (ADR 0007) | game-client-engineer |
 | T17 | Child enters real name or other personal info as a nickname | Child profile | Parent creates profiles; hint "use a nickname"; length limit; no free text elsewhere; data stays on device | child-ux-designer |
 | T18 | Someone edits localStorage to skip the sign-in gate | Kid mode | Accepted: the gate is a consent/product boundary, not a security boundary; no server data is reachable from kid mode | security-engineer |
+| T19 | Account pre-hijack: Google identity linked to an existing email account with the same address | Sign-in | Verify Supabase's identity-linking behavior; require email confirmation (ADR 0001 review) | supabase-auth-engineer |
+| T20 | Prompt injection: untrusted agent or AI output reaches "Approve changes" | Phase 3 | Branch protection; a human reviews the diff; Approve never auto-merges | security-engineer |
+| T21 | GitHub token reach: merge to main means deploy to production | Phase 3 | Fine-grained token for one repo; PRs only, no direct push; protected main | devops-engineer |
+| T22 | Supply chain: npm packages or the self-hosted supabase-js | Build | Pinned versions with checksums; lockfile review; minimal dependencies (ADR 0006) | security-engineer |
+| T23 | Environment variables leak through deploy previews or build logs | Netlify | Scope variables to production; never log them; previews without admin access | devops-engineer |
+| T24 | Takeover of the owner's Supabase, Netlify, Google Cloud or GitHub account | Vendors | MFA on every owner account; recovery codes stored offline | owner |
+| T25 | Password-reset email intercepted | Reset | Short link lifetime; generic messages; custom SMTP with SPF/DKIM | supabase-auth-engineer |
+| T26 | Cost or abuse of the AI chat endpoint | Phase 3 | super_admin only; rate and spend limits | backend-engineer |
+| T27 | A child uses a parent session left open on a shared device | Grown-up pages | Short idle timeout on grown-up pages; fresh sign-in for destructive actions (ADR 0007 review) | child-ux-designer |
+| T28 | Netlify request logs record children's IP addresses while they play | Hosting | Disclose in the privacy policy; set retention; counsel to confirm the internal-operations exception (privacy review) | privacy-compliance-counsel |
 
 ## 5. Controls
 **Authentication (ADR 0001):** Supabase Auth; email confirmation on; custom SMTP before launch; PKCE flow; minimum password length (proposal 10+), leaked-password protection if the plan allows; generic reset messages; Google with default scopes only.
@@ -127,6 +137,7 @@ Before Phase 2 ships, `qa-engineer` and `supabase-auth-engineer` run and record:
 - Confirm all items marked [verify] / [uncertain] in `knowledge/supabase-auth-engineer/`.
 
 ## Change log
+- 2026-12-11: expert reviews added threats T19–T28, made MFA required for super_admin, and require `getUser` on every admin request. See `docs/decisions/reviews/`.
 - 2026-12-11: first draft (orchestrator), including the sign-in gate, child profiles and avatar data; for review by security-engineer and privacy-compliance-counsel.
 
 ## Sources

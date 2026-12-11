@@ -31,6 +31,13 @@ The owner wants a parent log-in section: parents can create an account and log i
 - Owner: account retention period for inactive accounts (proposal: delete after 24 months inactive, with email notice).
 - Owner: what parents get from an account in Phase 2 (the plan assumes: account page, privacy controls, later features). If there is no parent benefit yet, consider shipping the admin login first.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Put the grown-ups gate in front of first-launch sign-up; add an "I am a parent or guardian, 18+" statement and tell parents not to use a child's Google account (privacy).
+- Disclose the name and picture URL that come with Google sign-in; never display or copy them; set how long auth logs are kept (privacy).
+- Decide on leaked-password protection and CAPTCHA before launch. Verify how Supabase links a Google identity to an existing email account with the same address, an account pre-hijack risk (security).
+
 ## Sources
 - `docs/learning-science-and-game-design.md` §7; `docs/app.md`
 - Supabase Auth: https://supabase.com/docs/guides/auth ; Password-based Auth: https://supabase.com/docs/guides/auth/passwords ; Login with Google: https://supabase.com/docs/guides/auth/social-login/auth-google

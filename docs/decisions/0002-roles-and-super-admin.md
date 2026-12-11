@@ -34,6 +34,13 @@ Example SQL and denial tests: `knowledge/supabase-auth-engineer/examples/profile
 - Is a second super_admin (backup) wanted?
 - Confirm against the current Supabase docs whether new tables still get default grants to `anon`/`authenticated` (our explicit revoke is safe either way).
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- MFA (`aal2`) is mandatory for super_admin and enforced in `withRole` (security).
+- SQL status: passed on stand-in Postgres 16, not yet run on real Supabase. Before acceptance, run the denial tests (including a temporary-UPDATE-grant test of the trigger, and a test that a failing `handle_new_user` doesn't block sign-ups) on `supabase start` (security, Quinn).
+- Any future `security definer` function that writes `profiles` bypasses the trigger and must never be exposed to API roles (Quinn).
+
 ## Sources
 - Row Level Security: https://supabase.com/docs/guides/database/postgres/row-level-security
 - RLS performance: https://supabase.com/docs/guides/database/postgres/row-level-security-performance

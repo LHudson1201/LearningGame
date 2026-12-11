@@ -91,6 +91,24 @@ None of these exist yet. They are **owner-only tools**, not parent or child feat
 ## Phase 4 (option): child data in Supabase
 Only if the owner wants multi-device and counsel approves verifiable parental consent, notice, minimization (nickname, grade, avatar codes, progress only), retention and deletion. RLS: a parent reads and writes only their own children's rows (sketch in ADR 0008). Needs a new ADR superseding 0008.
 
+## Expert review changes (2026-12-11)
+The ADRs were reviewed (see `docs/decisions/README.md`). Changes that affect this plan:
+- **Phase 2:**
+  - The grown-ups gate sits in front of first-launch sign-up, with an "I am a parent or guardian, 18+" statement.
+  - The grown-up enters only the nickname and grade, then hands the device to the child, who builds the robot.
+  - The adult challenge gets harder than the times-table gate, with a lockout after wrong tries.
+  - Grown-up pages get an idle timeout.
+  - Child profiles stay on the device (ADR 0008 Option A).
+  - Avatar styles are stored as neutral codes and kept out of reports and analytics.
+  - A privacy policy is published before launch, covering Netlify logs, Supabase and Google.
+- **Before Phase 3:**
+  - The admin area moves to a separate origin.
+  - MFA is required for super_admin.
+  - `getUser` runs on every admin request.
+  - Branch protection and a human diff review guard Approve changes.
+- **Before accepting ADR 0002:** run the RLS denial tests on real Supabase (`supabase start`). They pass on a stand-in Postgres 16.
+- **Art:** an original robot built on Cosmo, with amber eyes and an egg body in every color. Run a trademark search on "Cosmo" (Cozmo risk) before launch.
+
 ## Open questions for the owner
 1. Supabase project URL and region; plan (free vs paid affects SMTP limits, leaked-password protection, log retention).
 2. Google Cloud OAuth client: who owns it; production domain (custom domain or `*.netlify.app`).

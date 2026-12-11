@@ -36,6 +36,13 @@ Today the whole app is offline-first with no network calls, and `tests/app.test.
 - Privacy story for parents stays simple: "Your child's play never leaves this device. Grown-up accounts are separate."
 - `docs/app.md` and `CLAUDE.md` ("never add network calls") must be updated when Phase 2 is approved, to say the rule applies to the kids' area and name the exceptions.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Reword "never leaves this device" / "not sent to any server": hosting (Netlify) logs record IP addresses. Disclose this and set retention (privacy).
+- Move `/admin/` to a separate origin before Phase 3. Same-origin storage lets any XSS in the kids' area read a super_admin token (security). Supersedes 'path now, subdomain later' for the admin area.
+- Check on a deploy preview how Netlify merges overlapping `[[headers]]` rules (security).
+
 ## Sources
 - `docs/app.md`; `netlify.toml`; `tests/app.test.js`
 - Netlify custom headers: https://docs.netlify.com/routing/headers/

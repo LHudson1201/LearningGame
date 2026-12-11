@@ -53,6 +53,11 @@ Progress would be a second table keyed by `child_id` with policies that join thr
 2. Under Option B, which VPC method fits a parent who signed up with email/password or Google, and is that enough on its own?
 3. Is a nickname plus grade plus progress, linked to a parent email, "personal information" about the child? (Assume yes when planning.)
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Reviewers agree on **Option A** (child profiles on the device). Option B (cloud) needs its own new ADR with verifiable parental consent, cascading deletion, and progress treated as personal information (privacy, security).
+
 ## Sources
 - `docs/learning-science-and-game-design.md` §7, §8 (player model: nickname, avatar, grade)
 - FTC COPPA Rule (2025 amendments): https://www.federalregister.gov/documents/2025/04/22/2025-05904/childrens-online-privacy-protection-rule

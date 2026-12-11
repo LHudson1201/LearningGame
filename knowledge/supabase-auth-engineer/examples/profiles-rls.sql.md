@@ -1,6 +1,6 @@
 # Example SQL: profiles table, RLS, role protection
 
-**Status: reference example, NOT a migration. Not yet run against a live project. Not yet run against any Postgres** (the session that wrote it on 2026-12-11 had no shell). See `README.md` in this folder for how to check it.
+**Status: reference example, NOT a migration. Not yet run against a live project or real Supabase.** On 2026-12-11 the first block and the denial tests passed on a stand-in PostgreSQL 16 (hand-made `auth` schema); see `README.md` in this folder for exactly what was run.
 
 Sources: see `../05-row-level-security.md`.
 
@@ -97,4 +97,4 @@ select * from public.profiles;                                  -- expect permis
 rollback;
 ```
 
-**[uncertain]** whether `request.jwt.claims` is the exact setting `auth.uid()` reads in the current Supabase version (older versions used `request.jwt.claim.sub`). Check `auth.uid()`'s definition in the local database first.
+**[uncertain, still unverified on real Supabase]** whether `request.jwt.claims` is the exact setting `auth.uid()` reads in the current Supabase version (older versions used `request.jwt.claim.sub`). Check `auth.uid()`'s definition in the local database first.

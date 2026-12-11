@@ -25,6 +25,13 @@ The owner wants the astronaut to "look similar to Astro Bot". Astro Bot is a cha
 ## Note on how this was written
 `ip-contracts-counsel` and `art-director` could not be called in the session that wrote this ADR; their review is required before acceptance.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Keep the amber eyes and egg body in every kid-chosen color, so no combination looks like Astro Bot (IP).
+- Comparison images stay with the reviewers only, and each check is logged. AI prompts never name the character, game or "Astro". A human draws or heavily reworks the final mascot. Artists sign work-for-hire contracts that include an originality promise (IP).
+- Before launch, run a trademark search on "Cosmo", "Cosmo's Star Academy" and the robot design, especially against **Cozmo** (Anki / Digital Dream Labs). The name may need to change (IP).
+
 ## Sources
 - `CLAUDE.md` (rules: original content only; don't recreate existing games)
 - `docs/app.md` (working name and trademark check)

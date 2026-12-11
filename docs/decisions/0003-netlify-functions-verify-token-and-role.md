@@ -35,6 +35,13 @@ Reference code: `knowledge/supabase-auth-engineer/examples/netlify-function-guar
 - Confirm the JWKS path on the real project (some Supabase pages show `/auth/v1/jwks`).
 - If super_admin MFA is adopted, also require `aal = 'aal2'` in step 4 for admin endpoints.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Verify the token with JWKS first, then call `auth.getUser(token)` on every admin request (not only high-risk ones) and require `user.id === claims.sub` (security). Supersedes the 'getUser only for high-risk actions' choice.
+- Pin algorithms only after checking the project's signing key type. HS256 projects have an empty JWKS. Normalize the trailing slash in `SUPABASE_URL` (Quinn).
+- Never use the JWT `role` claim, which is the Postgres role. Always filter the profile read with `.eq('id', claims.sub)` (security).
+
 ## Sources
 - JWTs: https://supabase.com/docs/guides/auth/jwts ; JWT signing keys: https://supabase.com/docs/guides/auth/signing-keys
 - `getClaims`: https://supabase.com/docs/reference/javascript/auth-getclaims ; server-side `getSession` warning: https://supabase.com/docs/guides/auth/server-side/nextjs

@@ -28,6 +28,13 @@ Supabase has a **publishable key** (`sb_publishable_…`, safe to expose, runs a
 - RLS must be correct on every table, because it is the only control. Every new table needs RLS and denial tests (`docs/security.md` §8).
 - If a future feature truly needs the secret key, that's a new ADR: the key lives **only** in Netlify environment variables (scoped to Functions, never `PUBLIC_`/build-exposed), used by one audited Function, rotated on any suspicion of leak. **The owner decides.**
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Account deletion at launch: the owner deletes accounts by hand (Option B). A self-delete function only later, limited to the caller's own uid and requiring a fresh sign-in (security).
+- Restate the rule as "never copy or use" the legacy `service_role` and default secret keys, which probably already exist. The owner considers rotating or disabling them (Quinn).
+- The 'no service_role' grep test must exempt the SQL guard text (security).
+
 ## Sources
 - API keys: https://supabase.com/docs/guides/api/api-keys
 - Migrating to new keys: https://supabase.com/docs/guides/getting-started/migrating-to-new-api-keys

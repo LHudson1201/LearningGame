@@ -37,5 +37,13 @@ The owner wants kids to create their own astronaut robot avatar with simple opti
 ## Note on how this was written
 The reviewers listed above could not be called in the session that wrote this ADR; their review is still required before it's accepted.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- Labels "Boy robot" and "Girl robot" with pictures first. Reviewers recommend making **"Just a robot"** a third card in the same row (not "other"). Owner decides (UX, privacy).
+- Store neutral codes (`style_a`, `style_b`, `style_c`), never "boy" or "girl". Keep the style out of reports, analytics and any server sync (privacy, UX).
+- Randomize the card order, pre-select nothing, no gendered default colors, all 8 colors for every style. Styles differ only by small details, with no bows or eyelashes (UX).
+- Pre-K/K: every card is read aloud and replayable, focus is visible, Back keeps the preview. "Three short screens" (style, color, done) instead of "three taps or fewer" (UX).
+
 ## Sources
 - `docs/learning-science-and-game-design.md` §3, §4, §6; `docs/app.md`

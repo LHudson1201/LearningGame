@@ -38,6 +38,14 @@ The owner wants the create-account / sign-in screen to **gate access to the app*
 - Should a family be able to try the app before creating an account (a "try one mission" demo)? Recommended for reviewers and app stores; owner decides.
 - Auto-return timeout length.
 
+
+## Review outcome (2026-12-11)
+Reviewed by experts; their full notes are in [`reviews/`](./reviews/). Status stays **Proposed** until the owner accepts. These changes are adopted and override anything above that conflicts:
+- The grown-up enters only the nickname and grade. The child builds the avatar after a "Hand the device to your child" hand-off screen (UX).
+- Replace the typed 6–9 multiplication gate (solvable by grade 3–5 children) with a harder, varied adult challenge, locked out after repeated wrong tries (UX).
+- Short idle timeout on grown-up pages; fresh sign-in for destructive actions (security).
+- A "try one mission" demo for app-store reviewers is part of this decision and must collect no data. Owner to confirm (UX, privacy).
+
 ## Sources
 - `docs/app.md`; `docs/learning-science-and-game-design.md` §3 (design by age), §7 (COPPA, parental gate)
 - ADRs 0001, 0005, 0008
