@@ -1,0 +1,41 @@
+# 0009. Kids build their own robot-astronaut avatar (Boy / Girl style and color)
+
+- Status: Proposed
+- Date: 2026-12-11
+- Deciders: owner; review by `game-designer`, `art-director`, `child-ux-designer`, `early-childhood-specialist`, `bias-cultural-reviewer`, `child-development-psychologist`, `special-education-specialist`
+
+## Context
+The owner wants kids to create their own astronaut robot avatar with simple options: **Boy/Girl** and **the robot's color**. Today the player avatar is an emoji picked from a row (`app/js/main.js`), and Cosmo is shown as the 🤖 emoji. The character design itself must be original (0010).
+
+## Decision
+**Builder (kid mode, three taps or fewer)**
+1. **Style:** picture buttons, read aloud. **Boy** and **Girl**, as the owner asked. **Suggestion for the owner to decide:** a third button, **"Just a robot"**, so no child feels forced to pick, and so a child can choose any style without a label getting in the way.
+2. **Color:** 8 big swatches, each with its name read aloud and a small pattern or icon so color isn't the only cue (accessibility, `docs/learning-science-and-game-design.md` §6).
+3. **Done:** the robot waves and says the child's nickname (read aloud). A **"Surprise me!"** button picks for them.
+
+**Inclusive design rules**
+- Every color and every future extra is available to every style; no "boy colors" or "girl colors", and no default of blue for boys or pink for girls.
+- Boy and Girl styles differ only slightly and not by stereotype (no eyelashes, bows, lipstick or muscles). Proposal: a different antenna tip and cheek-light shape. `bias-cultural-reviewer` and `art-director` approve the final art.
+- Labels are pictures first; the spoken label is the word the owner chose ("Boy", "Girl", and if adopted "Just a robot").
+- Kids can change their robot at any time; no cost, no unlock.
+
+**Pre-K and K** (`early-childhood-specialist`, `docs/learning-science-and-game-design.md` §3): tap only, no typing, no drag; every choice read aloud and replayable; large targets; no more than one decision per screen; a preview of the robot always visible.
+
+**Optional extras (later, only if the reviewers agree it stays simple):** helmet shape, antenna, visor, one category at a time, 3–4 choices each, all free and all available from the start. Not tied to stars or rewards unless `child-development-psychologist` approves (no grind, no scarcity, no purchases).
+
+**Data:** avatar settings are short enum codes (for example `{ style: 'robot', color: 'teal' }`). No photos, no face images, no free text. Stored with the child profile (0008: on the device in Phase 2).
+
+## Consequences
+- Needs original layered art (body, style detail, color tint) in the Cosmo family (0010), drawn as SVG to keep the app small and offline.
+- Audio: new narration lines for every option (`audio-voice-director`).
+- Tests: every style × color renders; every option has an accessible name and audio.
+
+## Open questions for the owner
+- Add "Just a robot" as a third style? (Recommended.)
+- Which extras, if any, for the first version? (Recommended: none; add one category after playtesting.)
+
+## Note on how this was written
+The reviewers listed above could not be called in the session that wrote this ADR; their review is still required before it's accepted.
+
+## Sources
+- `docs/learning-science-and-game-design.md` §3, §4, §6; `docs/app.md`

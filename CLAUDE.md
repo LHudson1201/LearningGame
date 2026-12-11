@@ -11,10 +11,13 @@ The project holds research (`docs/`), an AI expert team (`.claude/`) that advise
 | `docs/README.md` | Index of the research; start here |
 | `docs/*.md` | Research by topic: standards, math, science, reading, vocabulary, spelling, grammar, social studies, learning science and game design (including COPPA) |
 | `docs/expert-roster.md` | The expert roles, their skills and which agents share each skill |
-| `.claude/agents/` | 42 subagents: 40 experts, the `orchestrator` and the `meta-agent` |
-| `.claude/skills/` | 42 skills: 41 knowledge skills that agents preload, plus the `/ask-experts` command |
+| `.claude/agents/` | 43 subagents: 41 experts, the `orchestrator` and the `meta-agent` |
+| `.claude/skills/` | 44 skills: 43 knowledge skills that agents preload, plus the `/ask-experts` command |
 | `knowledge/<agent-name>/` | Each agent's own knowledge folder; the agent reads it before every answer. Its `README.md` says what belongs there |
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and why, plus its name, voice and working style |
+| `docs/build-plan.md` | Phases: what's built, what's planned (grown-up sign-in, child profiles, robot avatars, super_admin tools) and open questions |
+| `docs/decisions/` | Decision records (ADRs): Supabase Auth, roles, token checks, keys, kids' area separation, sign-in gate, child profile storage, avatars, original robot design |
+| `docs/security.md` | Draft written information security program: data inventory, threat model, controls, retention, testing, incident response |
 | `app/` | The PWA: `index.html`, `css/`, `js/` (screens, adaptive engine, on-device storage), `js/content/` (question generators and banks per subject), `sw.js`, `manifest.webmanifest`, `icons/` |
 | `tests/`, `scripts/` | Unit tests (`npm test`), local server (`npm start`), browser smoke test (`npm run smoke`), icon renderer |
 | `netlify.toml` | Netlify config: publishes `app/`, runs the tests, sets security headers |
@@ -22,11 +25,11 @@ The project holds research (`docs/`), an AI expert team (`.claude/`) that advise
 
 ## The expert team
 
-- **40 experts** in 7 groups: Education & Curriculum (13), Child Development & Content Integrity (2), Product & Design (6), Technology (9), Legal & Compliance (2), Business, Finance & Marketing (5), Operations (3). See `docs/expert-roster.md` for each role's job.
+- **41 experts** in 7 groups: Education & Curriculum (13), Child Development & Content Integrity (2), Product & Design (6), Technology (10), Legal & Compliance (2), Business, Finance & Marketing (5), Operations (3). See `docs/expert-roster.md` for each role's job.
 - **`orchestrator`** takes any question, picks the experts, runs them (in parallel where it can), settles disagreements, and returns one combined answer.
 - **`meta-agent`** creates new agents and skills, improves existing ones, and keeps the team consistent.
 - Each expert **preloads its skills** through the `skills:` list in its frontmatter, so it starts with that knowledge. Each skill's `Used by:` line lists the agents that load it.
-- Each agent has a **brain** (model): opus for deep strategy, legal and finance judgment and the orchestrator (7 agents); sonnet for most specialist work (33); haiku for fast lookups and checklists (2). See `docs/agent-brains.md`.
+- Each agent has a **brain** (model): opus for deep strategy, legal and finance judgment and the orchestrator (7 agents); sonnet for most specialist work (34); haiku for fast lookups and checklists (2). See `docs/agent-brains.md`.
 - Each agent has a **personality**: a first name (the orchestrator is Atlas, the math specialist is Theo), a voice and a working style. Personality changes tone only, never facts or safety rules. You still call agents by their agent name.
 - Each agent **reads its knowledge folder** (`knowledge/<agent-name>/`) before every answer. To teach an expert something project-specific (a decision, a contract, a standards document), drop the file in its folder. Never put children's or parents' personal data, passwords or keys there.
 - Experts **advise**. Advisors (legal, business, child development and similar) can only read and research. Authors can also write files, and engineers can also run commands. Only the orchestrator can call other agents.
@@ -52,13 +55,14 @@ The orchestrator adds these automatically, and anyone working directly should do
 - Ground answers in `docs/` and cite the file. Say when something goes beyond the research or needs checking against current sources.
 - Children's safety, privacy (COPPA, including the 2025 amendments) and learning come before engagement and revenue. No ads to kids, no loot boxes, no guilt mechanics.
 - Legal and financial output is guidance, not professional advice; people make the final decisions.
-- Use only original or verified public-domain content; don't recreate existing games or copy copyrighted text.
+- Use only original or verified public-domain content; don't recreate existing games or copy copyrighted text. This includes characters: the robot mascot and avatars are an original Cosmo design, not a copy of any game character (`docs/decisions/0010-original-robot-design-not-astro-bot.md`).
 - Tag learning content with skill IDs (`SUBJECT.GRADE.DOMAIN.SKILL`, defined in `docs/standards-frameworks-overview.md`).
 
 ## Working on the app
 
 - Plain HTML, CSS and ES modules; no build step and no runtime dependencies. Keep it that way unless the team agrees otherwise.
 - Never add analytics, ads, third-party scripts, fonts, outside links or network calls. `tests/app.test.js` enforces this.
+- **Planned, not built:** grown-up sign-in with Supabase Auth, on-device child profiles, a kid-built robot avatar and super_admin tools (`docs/build-plan.md`, `docs/decisions/`). Until the owner approves Phase 2, the rules above stand unchanged; Phase 2 will narrow the no-network rule to the kids' area and add named exceptions for `/account/` and `/admin/`. Never use a Supabase secret key.
 - New questions go in `app/js/content/`, tagged with skill IDs. They go through the content review gate above before release.
 - After changing files in `app/`, run `npm test`, bump `VERSION` in `app/sw.js`, and list any new file in its `FILES` (a test checks this).
 

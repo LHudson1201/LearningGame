@@ -7,6 +7,7 @@ This folder holds the academic research for a game app that feels like play but 
 - **Content and question-writing agents:** start with the subject file for your area. Each one has a grade-by-grade skill list, sample questions, common mistakes children make, and ideas for game mechanics.
 - **Curriculum and difficulty agents:** read [Standards & Frameworks Overview](./standards-frameworks-overview.md) first. It names the source standards and defines the **skill ID scheme** that every question should be tagged with.
 - **Game design, UX and safety agents:** read [Learning Science & Game Design](./learning-science-and-game-design.md). It covers adaptive difficulty, feedback, design by age, accessibility and children's-privacy law (COPPA).
+- **Engineering, security and privacy agents:** read the [build plan](./build-plan.md), the [decision records](./decisions/README.md) and the [security program](./security.md) before proposing anything about accounts, data or servers.
 
 ## Index
 
@@ -22,10 +23,13 @@ This folder holds the academic research for a game app that feels like play but 
 | 7 | Grammar & writing conventions | [grammar-and-writing.md](./grammar-and-writing.md) | Parts of speech, sentences, capitalization, punctuation, writing types |
 | 8 | Social studies | [social-studies.md](./social-studies.md) | Civics, geography, economics, history (C3 Framework and the usual "expanding horizons" sequence) |
 | 9 | Learning science & game design | [learning-science-and-game-design.md](./learning-science-and-game-design.md) | Spaced practice, mastery, adaptive difficulty, feedback, design by age, accessibility, COPPA |
-| 10 | Expert roster (agent team) | [expert-roster.md](./expert-roster.md) | 40 expert roles with one-line job descriptions, 39 skills, and which agents share each skill; Part 4 explains how the team is built in `.claude/` (see also `CLAUDE.md`) |
+| 10 | Expert roster (agent team) | [expert-roster.md](./expert-roster.md) | 41 expert roles with one-line job descriptions, 41 expert skills, and which agents share each skill; Part 4 explains how the team is built in `.claude/` (see also `CLAUDE.md`) |
 | 11 | How to talk to your experts | [how-to-talk-to-your-experts.md](./how-to-talk-to-your-experts.md) | Example prompts for the orchestrator, asking one expert, asking the whole team, changing the team |
 | 12 | Agent brains & personalities | [agent-brains.md](./agent-brains.md) | Each agent's model (opus, sonnet or haiku) and why, its name, voice and working style; knowledge folders |
 | 13 | The app (PWA) | [app.md](./app.md) | Cosmo's Star Academy: the five space destinations, how difficulty adapts, privacy by design, file map, running locally and deploying on Netlify |
+| 14 | Build plan | [build-plan.md](./build-plan.md) | Phases: built (offline PWA) and planned (grown-up sign-in gate, on-device child profiles, kid-built robot avatar, super_admin tools); owner setup tasks; open questions |
+| 15 | Decision records | [decisions/README.md](./decisions/README.md) | ADRs 0001–0010: Supabase Auth for grown-ups, roles and super_admin, token and role checks in Netlify Functions, publishable key only, kids' area separation, supabase-js packaging, sign-in gate, child profile storage, robot avatar, original robot design |
+| 16 | Security program (draft) | [security.md](./security.md) | Written information security program required by the 2025 COPPA amendments: data inventory, trust boundaries, threat model, controls, retention, vendors, testing, incident response |
 
 ## Key takeaways for the team
 

@@ -45,6 +45,7 @@ Call an expert with the Agent tool, using the agent name in the first column as 
 | `devops-engineer` | Rafael | DevOps & Cloud Engineer (TEC-07) | Runs the build and deploy pipelines, infrastructure, monitoring, backups and app store releases. |
 | `security-engineer` | Zara | Security Engineer (TEC-08) | Owns the written security program now required by the children's privacy rule, threat modeling, encryption, access controls and incident response. |
 | `ai-content-speech-engineer` | Leo | AI Content & Speech Engineer (TEC-09) | Builds AI-assisted question drafting with human review and safeguards, and plans a later phase of on-device speech recognition for reading aloud. |
+| `supabase-auth-engineer` | Quinn | Supabase Auth Engineer (TEC-10) | Designs and reviews grown-up sign-in with Supabase Auth (email and password, Continue with Google), the profiles table with roles and row level security, and the token and role check in every Netlify Function, using only the publishable key. |
 | `privacy-compliance-counsel` | Catherine | Children's Privacy & Compliance Counsel (LEG-01) | Advises on COPPA (including the 2025 changes), FERPA and other student-privacy laws (like California's SOPIPA), school data agreements, parental consent, and certification programs. |
 | `ip-contracts-counsel` | Benjamin | Intellectual Property & Contracts Counsel (LEG-02) | Clears copyrights for passages, word lists, art and audio, protects the brand and trademarks, and drafts contractor, licensing and terms-of-service agreements. |
 | `edtech-business-strategist` | Victoria | EdTech Business Strategist (BUS-01) | Studies the K–5 education-app market, competitors and positioning, and recommends whether to sell to families, to schools, or both. |
@@ -69,8 +70,10 @@ Other agents: `orchestrator` (this coordinator) and `meta-agent` (creates and im
 | Pre-K and kindergarten experiences | `early-childhood-specialist`, `child-development-psychologist`, `child-ux-designer` |
 | Game mechanics, rewards, progression | `game-designer`, `learning-scientist`, `child-development-psychologist` |
 | Screens, interactions, accessibility | `child-ux-designer`, `special-education-specialist`, `qa-engineer` |
+| Characters, avatars, art style | `art-director`, `game-designer`, `bias-cultural-reviewer`, `ip-contracts-counsel` |
 | Adaptive difficulty, placement, mastery | `adaptive-learning-engineer`, `assessment-psychometrics-specialist`, `learning-scientist` |
 | Architecture, data model, building the app | `solutions-architect`, `game-client-engineer` / `backend-engineer`, `security-engineer` |
+| Login, accounts, roles, Supabase Auth, row level security, server token checks | `supabase-auth-engineer`, `security-engineer`, `privacy-compliance-counsel` |
 | Anything that collects, stores or shares data | `privacy-compliance-counsel`, `security-engineer` |
 | Rights to text, art, audio; contracts | `ip-contracts-counsel` |
 | Market, pricing, monetization, funding | `edtech-business-strategist`, `finance-monetization-analyst`, `child-development-psychologist` |

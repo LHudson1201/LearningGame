@@ -8,9 +8,9 @@ user-invocable: false
 
 **Skill SK-20.** Write the security program, threat modeling, encryption, access controls, outside software risk, and incident response.
 
-**Used by:** `backend-engineer`, `devops-engineer`, `security-engineer`, `solutions-architect`
+**Used by:** `backend-engineer`, `devops-engineer`, `security-engineer`, `solutions-architect`, `supabase-auth-engineer`
 
-**Sources in this project** (in `docs/`): learning-science-and-game-design.md §7
+**Sources in this project** (in `docs/`): learning-science-and-game-design.md §7; security.md (the draft written security program); decisions/
 
 ## Key knowledge
 - The 2025 COPPA amendments require a written information security program with a responsible person, risk assessments and regular testing.

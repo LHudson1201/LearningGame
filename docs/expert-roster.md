@@ -7,7 +7,7 @@ This file lists the experts a consultant would want around them to plan, build, 
 2. **Part 2 — Skills:** every skill the agents need, which docs it draws on, and **which agents share it**.
 3. **Part 3 — Agent → skills index:** the same mapping turned around, so each agent's skill list is ready to copy.
 
-**Totals:** 40 agents in 7 groups; 39 skills.
+**Totals:** 41 agents in 7 groups; 41 expert skills (SK-01 to SK-39, SK-42, SK-43). Two more skills (SK-40, SK-41) belong to the coordinators (Part 4).
 
 > **You (the consultant) are the orchestrator.** The agents advise you and hand work to each other; decisions come back to you. Some groups should always review each other: education ↔ child development (is it age-appropriate?), product ↔ legal (privacy by design), and technology ↔ legal (security and data retention).
 
@@ -64,6 +64,7 @@ This file lists the experts a consultant would want around them to plan, build, 
 | TEC-07 | **DevOps & Cloud Engineer** | Runs the build and deploy pipelines, infrastructure, monitoring, backups and app store releases. |
 | TEC-08 | **Security Engineer** | Owns the written security program now required by the children's privacy rule, threat modeling, encryption, access controls and incident response. |
 | TEC-09 | **AI Content & Speech Engineer** | Builds AI-assisted question drafting with human review and safeguards, and plans a later phase of on-device speech recognition for reading aloud. |
+| TEC-10 | **Supabase Auth Engineer** | Designs and reviews grown-up sign-in with Supabase Auth (email and password, Continue with Google), the profiles table with roles and row level security, and the token and role check in every Netlify Function, using only the publishable key. |
 
 ### Legal & Compliance
 
@@ -113,9 +114,9 @@ This file lists the experts a consultant would want around them to plan, build, 
 | SK-15 | **Visual & character design** | Illustration, character design, animation, and visuals that help explain the content. | learning-science-and-game-design.md §1 (pairing words with visuals) | BUS-03 Marketing Strategist (Parents & Educators); PRD-03 Child UX / Interaction Designer; PRD-04 Art Director & Character Designer | 3 |
 | SK-16 | **Cultural responsiveness & bias review** | Check for fair representation, stereotypes, history told from more than one side, and nonpartisan civics. | social-studies.md, reading-comprehension.md | BUS-03 Marketing Strategist (Parents & Educators); CHD-02 Cultural Responsiveness & Bias Reviewer; EDU-07 Social Studies Education Specialist; EDU-10 Children's Content Writer; EDU-12 English Learner & Bilingual Specialist; PRD-04 Art Director & Character Designer | 6 |
 | SK-17 | **English learner support & localization** | Home-language audio, picture support for vocabulary, translation workflows, and app-wide translation support. | learning-science-and-game-design.md §6, vocabulary.md | BUS-03 Marketing Strategist (Parents & Educators); EDU-10 Children's Content Writer; EDU-12 English Learner & Bilingual Specialist; PRD-05 Audio & Voice Director; TEC-02 Mobile / Front-End Game Engineer | 5 |
-| SK-18 | **Child privacy compliance** | COPPA (including the 2025 changes and the April 22, 2026 deadline), parental consent, collecting as little data as possible, data retention, FERPA and other student-privacy laws, certification programs. | learning-science-and-game-design.md §7 | BUS-03 Marketing Strategist (Parents & Educators); BUS-04 App Store & Growth Specialist; BUS-05 School & District Partnerships Lead; LEG-01 Children's Privacy & Compliance Counsel; OPS-03 Customer Support & Parent Success Lead; PRD-01 Product Manager; PRD-03 Child UX / Interaction Designer; TEC-01 Solutions Architect; TEC-03 Backend & API Engineer; TEC-05 Learning Analytics & Data Analyst; TEC-07 DevOps & Cloud Engineer; TEC-08 Security Engineer; TEC-09 AI Content & Speech Engineer | 13 |
+| SK-18 | **Child privacy compliance** | COPPA (including the 2025 changes and the April 22, 2026 deadline), parental consent, collecting as little data as possible, data retention, FERPA and other student-privacy laws, certification programs. | learning-science-and-game-design.md §7, security.md, decisions/ | BUS-03 Marketing Strategist (Parents & Educators); BUS-04 App Store & Growth Specialist; BUS-05 School & District Partnerships Lead; LEG-01 Children's Privacy & Compliance Counsel; OPS-03 Customer Support & Parent Success Lead; PRD-01 Product Manager; PRD-03 Child UX / Interaction Designer; TEC-01 Solutions Architect; TEC-03 Backend & API Engineer; TEC-05 Learning Analytics & Data Analyst; TEC-07 DevOps & Cloud Engineer; TEC-08 Security Engineer; TEC-09 AI Content & Speech Engineer; TEC-10 Supabase Auth Engineer | 14 |
 | SK-19 | **Copyright & licensing review** | Check public-domain status (Aesop, folktales, the Dolch word list), license art, audio, fonts and software, and protect trademarks. | reading-comprehension.md (passage notes), spelling.md (word lists) | EDU-10 Children's Content Writer; LEG-02 Intellectual Property & Contracts Counsel; OPS-02 Content Operations Manager; PRD-04 Art Director & Character Designer; PRD-05 Audio & Voice Director | 5 |
-| SK-20 | **Security engineering** | Write the security program, threat modeling, encryption, access controls, outside software risk, and incident response. | learning-science-and-game-design.md §7 | TEC-01 Solutions Architect; TEC-03 Backend & API Engineer; TEC-07 DevOps & Cloud Engineer; TEC-08 Security Engineer | 4 |
+| SK-20 | **Security engineering** | Write the security program, threat modeling, encryption, access controls, outside software risk, and incident response. | learning-science-and-game-design.md §7, security.md | TEC-01 Solutions Architect; TEC-03 Backend & API Engineer; TEC-07 DevOps & Cloud Engineer; TEC-08 Security Engineer; TEC-10 Supabase Auth Engineer | 5 |
 | SK-21 | **System architecture & content data model** | Design the structure for subjects, skills, questions, passages, the word list and player data. | learning-science-and-game-design.md §8, standards-frameworks-overview.md §3 | OPS-02 Content Operations Manager; TEC-01 Solutions Architect; TEC-02 Mobile / Front-End Game Engineer; TEC-03 Backend & API Engineer; TEC-04 Adaptive Learning / ML Engineer | 5 |
 | SK-22 | **Cross-platform game client development** | Build the tablet and phone game: touch and drag input, animation, audio, offline mode, performance. | learning-science-and-game-design.md §3 | TEC-01 Solutions Architect; TEC-02 Mobile / Front-End Game Engineer; TEC-06 QA & Test Engineer | 3 |
 | SK-23 | **Backend, APIs & data storage** | Build the APIs, database design, parent/teacher accounts and data deletion. | learning-science-and-game-design.md §7–8 | TEC-01 Solutions Architect; TEC-03 Backend & API Engineer; TEC-04 Adaptive Learning / ML Engineer; TEC-07 DevOps & Cloud Engineer | 4 |
@@ -135,11 +136,13 @@ This file lists the experts a consultant would want around them to plan, build, 
 | SK-37 | **AI content generation with safeguards** | Use AI to draft questions under human review, check outputs against standards and for bias, and filter for safety. | standards-frameworks-overview.md §3, subject files | CHD-02 Cultural Responsiveness & Bias Reviewer; EDU-10 Children's Content Writer; OPS-02 Content Operations Manager; TEC-09 AI Content & Speech Engineer | 4 |
 | SK-38 | **Speech recognition for child voices (later phase)** | Children's speech recognition, on-device processing, measuring reading speed (words correct per minute), and the privacy rules for voice data. | reading-foundational-skills.md §5, learning-science-and-game-design.md §7 | EDU-04 Early Literacy & Phonics Specialist; LEG-01 Children's Privacy & Compliance Counsel; TEC-09 AI Content & Speech Engineer | 3 |
 | SK-39 | **Child well-being & screen time** | Session length by age, healthy stopping points, avoiding anxiety triggers such as forced timers. | learning-science-and-game-design.md §3–4 | CHD-01 Child Development Psychologist; EDU-02 Early Childhood (Pre-K–K) Specialist; PRD-01 Product Manager; PRD-02 Game Designer | 4 |
+| SK-42 | **Supabase Auth** | Grown-up accounts with supabase-js: email and password sign up, log in, log out and reset; Continue with Google; redirect URLs on Netlify; publishable vs secret keys; verifying access tokens server-side in Netlify Functions. | security.md, decisions/0001–0007; notes in knowledge/supabase-auth-engineer/ | TEC-03 Backend & API Engineer; TEC-10 Supabase Auth Engineer | 2 |
+| SK-43 | **Supabase row level security** | The profiles table linked to auth.users, read-own-row policies, a role column users can never change, the new-user trigger, grants, and policy tests. | security.md, decisions/0002, 0008; notes in knowledge/supabase-auth-engineer/ | TEC-03 Backend & API Engineer; TEC-08 Security Engineer; TEC-10 Supabase Auth Engineer | 3 |
 
 ### Most widely shared skills
 
 - **SK-02 Pre-K–5 grade-level content knowledge**: 16 agents
-- **SK-18 Child privacy compliance**: 13 agents
+- **SK-18 Child privacy compliance**: 14 agents
 - **SK-01 Standards alignment & skill tagging**: 12 agents
 - **SK-03 Question writing**: 11 agents
 - **SK-04 Diagnosing mistakes & giving feedback**: 8 agents
@@ -176,13 +179,14 @@ The most widely shared skills, starting with **SK-02 (grade-level content knowle
 | PRD-06 | UX Researcher & Playtest Lead | SK-09, SK-27 |
 | TEC-01 | Solutions Architect | SK-07, SK-18, SK-20, SK-21, SK-22, SK-23, SK-24, SK-33 |
 | TEC-02 | Mobile / Front-End Game Engineer | SK-09, SK-12, SK-14, SK-17, SK-21, SK-22, SK-31 |
-| TEC-03 | Backend & API Engineer | SK-07, SK-18, SK-20, SK-21, SK-23, SK-36 |
+| TEC-03 | Backend & API Engineer | SK-07, SK-18, SK-20, SK-21, SK-23, SK-36, SK-42, SK-43 |
 | TEC-04 | Adaptive Learning / ML Engineer | SK-04, SK-06, SK-07, SK-08, SK-21, SK-23 |
 | TEC-05 | Learning Analytics & Data Analyst | SK-08, SK-18, SK-26 |
 | TEC-06 | QA & Test Engineer | SK-12, SK-22, SK-25, SK-35 |
 | TEC-07 | DevOps & Cloud Engineer | SK-18, SK-20, SK-23, SK-24, SK-31, SK-34 |
-| TEC-08 | Security Engineer | SK-18, SK-20, SK-24 |
+| TEC-08 | Security Engineer | SK-18, SK-20, SK-24, SK-43 |
 | TEC-09 | AI Content & Speech Engineer | SK-02, SK-03, SK-18, SK-37, SK-38 |
+| TEC-10 | Supabase Auth Engineer | SK-18, SK-20, SK-42, SK-43 |
 | LEG-01 | Children's Privacy & Compliance Counsel | SK-11, SK-18, SK-31, SK-32, SK-36, SK-38 |
 | LEG-02 | Intellectual Property & Contracts Counsel | SK-19 |
 | BUS-01 | EdTech Business Strategist | SK-28, SK-29, SK-32, SK-33 |
@@ -202,6 +206,7 @@ The most widely shared skills, starting with **SK-02 (grade-level content knowle
 - **Review gates (who approves what):**
   - Educational content: subject specialist (EDU-03 to EDU-07) → Assessment (EDU-09) → Bias review (CHD-02) → QA (TEC-06), run by Content Ops (OPS-02).
   - Anything that collects data or tracks use: Privacy Counsel (LEG-01) and Security (TEC-08) must approve.
+  - Accounts, roles, keys and row level security: Supabase Auth Engineer (TEC-10) designs; Security (TEC-08) approves.
   - Rewards, monetization and growth features: Child Development Psychologist (CHD-01) must approve, against the ethical design rules (SK-11).
 - **Human sign-off is still required** for legal advice (LEG-01, LEG-02), financial commitments (BUS-02) and anything published to children. Agents advise; people decide.
 - **Possible later additions:** a Data Protection Officer for markets that follow GDPR, a separate translation team for each language, and a Teacher Professional-Development Lead if the school channel grows.
@@ -212,7 +217,7 @@ The most widely shared skills, starting with **SK-02 (grade-level content knowle
 
 Every role above exists as a Claude Code **project subagent** in `.claude/agents/`, and every skill as a **project skill** in `.claude/skills/<skill-name>/SKILL.md`. Each agent preloads its skills through the `skills:` list in its frontmatter, matching Part 3. See `CLAUDE.md` for how to use the team.
 
-**Two coordinating agents were added on top of the 40 experts (42 agents in total):**
+**Two coordinating agents were added on top of the 41 experts (43 agents in total):**
 
 | Agent | Job | Skills |
 |---|---|---|
@@ -230,4 +235,4 @@ There is also a command, `/ask-experts [question]`, which runs the orchestrator 
 
 Each agent also has a model ("brain"), a personality (name, voice, working style) and a knowledge folder at `knowledge/<agent-name>/`. See `docs/agent-brains.md`.
 
-**Skill folder names for SK-01 to SK-39:** SK-01 `standards-alignment`, SK-02 `grade-level-content`, SK-03 `item-writing`, SK-04 `misconception-feedback`, SK-05 `passage-authoring`, SK-06 `learning-science`, SK-07 `adaptive-learning-modeling`, SK-08 `psychometrics`, SK-09 `age-appropriate-ux`, SK-10 `game-motivation-design`, SK-11 `ethical-kids-design`, SK-12 `accessibility-wcag`, SK-13 `learning-differences-support`, SK-14 `audio-narration`, SK-15 `visual-character-design`, SK-16 `bias-cultural-review`, SK-17 `ell-localization`, SK-18 `child-privacy-compliance`, SK-19 `copyright-licensing`, SK-20 `security-engineering`, SK-21 `content-data-model`, SK-22 `game-client-development`, SK-23 `backend-api-data`, SK-24 `cloud-devops`, SK-25 `qa-testing`, SK-26 `progress-reporting`, SK-27 `child-playtesting`, SK-28 `market-analysis`, SK-29 `financial-modeling`, SK-30 `parent-educator-marketing`, SK-31 `app-store-compliance`, SK-32 `school-district-sales`, SK-33 `product-roadmapping`, SK-34 `project-delivery`, SK-35 `content-pipeline-ops`, SK-36 `support-data-requests`, SK-37 `ai-content-generation`, SK-38 `child-speech-recognition`, SK-39 `child-wellbeing`.
+**Skill folder names for SK-01 to SK-39, SK-42 and SK-43:** SK-01 `standards-alignment`, SK-02 `grade-level-content`, SK-03 `item-writing`, SK-04 `misconception-feedback`, SK-05 `passage-authoring`, SK-06 `learning-science`, SK-07 `adaptive-learning-modeling`, SK-08 `psychometrics`, SK-09 `age-appropriate-ux`, SK-10 `game-motivation-design`, SK-11 `ethical-kids-design`, SK-12 `accessibility-wcag`, SK-13 `learning-differences-support`, SK-14 `audio-narration`, SK-15 `visual-character-design`, SK-16 `bias-cultural-review`, SK-17 `ell-localization`, SK-18 `child-privacy-compliance`, SK-19 `copyright-licensing`, SK-20 `security-engineering`, SK-21 `content-data-model`, SK-22 `game-client-development`, SK-23 `backend-api-data`, SK-24 `cloud-devops`, SK-25 `qa-testing`, SK-26 `progress-reporting`, SK-27 `child-playtesting`, SK-28 `market-analysis`, SK-29 `financial-modeling`, SK-30 `parent-educator-marketing`, SK-31 `app-store-compliance`, SK-32 `school-district-sales`, SK-33 `product-roadmapping`, SK-34 `project-delivery`, SK-35 `content-pipeline-ops`, SK-36 `support-data-requests`, SK-37 `ai-content-generation`, SK-38 `child-speech-recognition`, SK-39 `child-wellbeing`, SK-42 `supabase-auth`, SK-43 `supabase-row-level-security`.

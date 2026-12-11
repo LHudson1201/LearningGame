@@ -1,6 +1,6 @@
 # How to Talk to Your Experts
 
-A quick guide to using the LearningGame expert team in Claude Code. The team is 40 experts plus an **orchestrator** and a **meta-agent**, all defined in `.claude/agents/`. See `CLAUDE.md` and `docs/expert-roster.md` for who's who.
+A quick guide to using the LearningGame expert team in Claude Code. The team is 41 experts plus an **orchestrator** and a **meta-agent**, all defined in `.claude/agents/`. See `CLAUDE.md` and `docs/expert-roster.md` for who's who.
 
 There are three ways to ask:
 
@@ -64,6 +64,9 @@ Ask the privacy-compliance-counsel what parent consent we need before a child ca
 ```
 ```
 Use the bias-cultural-reviewer to review docs/sample-passage.md.
+```
+```
+Have the supabase-auth-engineer review docs/decisions/0002-roles-and-super-admin.md and run the RLS denial tests on a local Supabase.
 ```
 
 **Or @-mention the agent.** Type `@` and pick it from the list, or type it out:

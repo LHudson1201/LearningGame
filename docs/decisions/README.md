@@ -10,13 +10,17 @@ Each file records one architecture or policy decision: the context, the options,
 | [0002](./0002-roles-and-super-admin.md) | `profiles` table with a `role` column (`user` default, `super_admin`); RLS read-own-row; users can never change their role | Proposed | 2026-12-11 |
 | [0003](./0003-netlify-functions-verify-token-and-role.md) | Every Netlify Function verifies the Supabase access token and reads the role from `profiles` on every request | Proposed | 2026-12-11 |
 | [0004](./0004-publishable-key-only.md) | Use only the project URL and the publishable key; never the secret key | Proposed | 2026-12-11 |
-| [0005](./0005-separate-grown-ups-area.md) | Keep the kids' play area free of accounts, tokens and network calls; the grown-ups and admin areas are separate | Proposed | 2026-12-11 |
+| [0005](./0005-separate-grown-ups-area.md) | Keep the kids' play area free of accounts, tokens and network calls; the grown-ups and admin areas are separate (amended by 0007) | Proposed | 2026-12-11 |
 | [0006](./0006-self-host-pinned-supabase-js.md) | Self-host a pinned supabase-js build in the grown-ups area only; no CDN | Proposed | 2026-12-11 |
+| [0007](./0007-sign-in-gates-the-app.md) | A grown-up sign-in gates the app; kid mode then runs offline without a login and is never interrupted mid-mission | Proposed | 2026-12-11 |
+| [0008](./0008-child-profiles-storage.md) | Child profiles stay on the device in Phase 2; Supabase storage only after counsel approves consent (RLS sketch included) | Proposed (owner choice) | 2026-12-11 |
+| [0009](./0009-kid-built-robot-avatar.md) | Kids build their own robot avatar: Boy / Girl style (+ suggested "Just a robot") and color | Proposed | 2026-12-11 |
+| [0010](./0010-original-robot-design-not-astro-bot.md) | An original robot-astronaut design built on Cosmo, not a copy of Astro Bot | Proposed | 2026-12-11 |
 
-All six are **Proposed**: the owner must accept them before Phase 2 of [`docs/build-plan.md`](../build-plan.md) starts. Open questions are listed in each ADR and in the build plan.
+All ten are **Proposed**: the owner must accept them before Phase 2 of [`docs/build-plan.md`](../build-plan.md) starts. Open questions are listed in each ADR and in the build plan.
 
 ## How these were made
-Written by the orchestrator (Atlas) on 2026-12-11 from the user's requirements, `docs/learning-science-and-game-design.md` §7 (COPPA), `docs/app.md`, `netlify.toml`, `tests/app.test.js`, and notes on the official Supabase pages in `knowledge/supabase-auth-engineer/`. In that session the expert subagents could not be called and supabase.com could not be fetched directly, so **`security-engineer`, `privacy-compliance-counsel` and `supabase-auth-engineer` must review these ADRs before they are accepted** (required review gate in `CLAUDE.md`).
+Written by the orchestrator (Atlas) on 2026-12-11 from the owner's requirements, `docs/learning-science-and-game-design.md` (§3 design by age, §6 accessibility, §7 COPPA), `docs/app.md`, `netlify.toml`, `tests/app.test.js`, and notes on the official Supabase pages in `knowledge/supabase-auth-engineer/`. In that session the expert subagents could not be called and supabase.com could not be fetched directly, so the **reviewers named in each ADR must review it before it is accepted** (required review gates in `CLAUDE.md`): at minimum `security-engineer` and `privacy-compliance-counsel` for 0001–0008, `ip-contracts-counsel` and `art-director` for 0010, and the design, early-childhood and bias reviewers for 0009.
 
 ## Template
 ```
