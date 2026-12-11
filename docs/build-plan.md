@@ -6,7 +6,7 @@
 |---|---|---|
 | 0 | Kids' PWA: Cosmo's Star Academy, offline, no accounts (`docs/app.md`) | **Built** |
 | 1 | Decisions, security program, owner setup for Supabase and Google, original Cosmo art direction | **In progress** (planning) |
-| 2 | Grown-up sign-in gates the app; parents create child profiles (on device); kid mode; robot avatar builder; `profiles` with roles | Planned |
+| 2 | Grown-up sign-in gates the app; parents create child profiles (on device); kid mode; robot avatar builder; `profiles` with roles | **Built** (live sign-in still to test on a deploy preview) |
 | 3 | super_admin features: Agents page, chat with agents, Approve changes, role-checked Netlify Functions | Planned |
 | 4 (option) | Child profiles and progress stored in Supabase under the parent's account (multi-device) | **Not planned**; only after counsel approves consent (ADR 0008 Option B) |
 
@@ -43,6 +43,13 @@ First launch ──> Grown-ups: sign in / create account (email+password or Goog
 **Exit:** ADRs accepted; counsel and security sign-off on the plan; owner setup done; Cosmo concept art cleared.
 
 ## Phase 2: sign-in gate, child profiles, kid mode, robot avatars
+**Status (2026-12-11): built.** See `docs/app.md`. The tests (`npm test`) and the browser smoke test pass. **Still open before release:**
+- Live sign-in has not been tested against the real Supabase project (the build environment cannot reach it). Test every flow on a deploy preview.
+- The owner runs `supabase/sql/001_profiles.sql` and the RLS denial tests.
+- Check how Netlify applies the per-path headers on a deploy preview.
+- Publish a support contact for account deletion.
+- Required reviews below, and counsel review of the privacy notice.
+
 **Sign-in gates the app (ADR 0007)**
 - First launch → `/account/`: sign up, log in, log out, forgot password, reset password, Continue with Google. Needs internet once.
 - After sign-in the device is "set up" (local flag with the account id only; no email or tokens in the kids' area). Kid mode opens straight to the player picker from then on.

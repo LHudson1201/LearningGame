@@ -1,10 +1,11 @@
-// Everything is saved on this device only (localStorage). No accounts, no server, no tracking.
-// A player is a nickname, an avatar and a grade, plus progress. Parents can delete it all.
+// Players and progress are saved on this device only (localStorage), never on a server (ADR 0008,
+// Option A). A player is a nickname, a grade and a robot avatar ({ style, color } codes), plus
+// progress. A grown-up adds players on the account page; the child builds the robot.
 import { START } from './adaptive.js';
 import { CATEGORIES } from './content/index.js';
+import { isValidRobot } from './robot.js';
 
 export const KEY = 'cosmo-star-academy.v1';
-export const AVATARS = ['🧑‍🚀', '👩‍🚀', '👨‍🚀', '🤖', '👽', '🐱', '🐶', '🦊', '🐼', '🦄'];
 export const STICKERS = ['🚀', '🪐', '🌙', '⭐', '☄️', '🛸', '🛰️', '🌍', '🔭', '🌌', '👩‍🚀', '👽', '🌞', '🌠', '🧑‍🚀', '🌕', '🪨', '🌈'];
 export const STARS_PER_STICKER = 10;
 const HISTORY = 40;
@@ -37,10 +38,11 @@ export function createStore(storage = globalThis.localStorage) {
     profiles: () => data.profiles,
     active: () => data.profiles.find((p) => p.id === data.activeId) || null,
     setActive(id) { data.activeId = id; save(); },
-    addProfile({ name, avatar, grade }) {
+    /** Add a player. `robot` is null until the child builds one in kid mode. */
+    addProfile({ name, grade, robot = null }) {
       const p = {
         id: `p${Date.now().toString(36)}${Math.floor(Math.random() * 1e6).toString(36)}`,
-        name: String(name).trim().slice(0, 16), avatar, grade,
+        name: String(name).trim().slice(0, 16), grade, robot: isValidRobot(robot) ? { style: robot.style, color: robot.color } : null,
         ratings: Object.fromEntries(CATEGORIES.map((c) => [c.id, START])),
         history: Object.fromEntries(CATEGORIES.map((c) => [c.id, []])),
         stats: Object.fromEntries(CATEGORIES.map((c) => [c.id, { answered: 0, firstTry: 0 }])),
@@ -56,6 +58,14 @@ export function createStore(storage = globalThis.localStorage) {
       if (p) Object.assign(p, patch);
       save();
       return p;
+    },
+    /** Save the child's robot. Only the two codes are kept. */
+    setRobot(id, robot) {
+      const p = data.profiles.find((x) => x.id === id);
+      if (!p || !isValidRobot(robot)) return;
+      p.robot = { style: robot.style, color: robot.color };
+      delete p.avatar; // older players had an emoji avatar
+      save();
     },
     /** Change grade and restart the level ratings (the new grade's level 1 is a fresh start). */
     setGrade(id, grade) {

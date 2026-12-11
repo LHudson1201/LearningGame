@@ -18,7 +18,8 @@ The project holds research (`docs/`), an AI expert team (`.claude/`) that advise
 | `docs/build-plan.md` | Phases: what's built, what's planned (grown-up sign-in, child profiles, robot avatars, super_admin tools) and open questions |
 | `docs/decisions/` | Decision records (ADRs): Supabase Auth, roles, token checks, keys, kids' area separation, sign-in gate, child profile storage, avatars, original robot design |
 | `docs/security.md` | Draft written information security program: data inventory, threat model, controls, retention, testing, incident response |
-| `app/` | The PWA: `index.html`, `css/`, `js/` (screens, adaptive engine, on-device storage), `js/content/` (question generators and banks per subject), `sw.js`, `manifest.webmanifest`, `icons/` |
+| `app/` | The PWA: `index.html`, `css/`, `js/` (kid mode, robot avatars, grown-ups gate, adaptive engine, on-device storage), `js/content/` (question generators and banks per subject), `account/` (grown-ups sign-in page), `sw.js`, `manifest.webmanifest`, `icons/` |
+| `supabase/` | Owner-run SQL scripts for the Supabase project |
 | `tests/`, `scripts/` | Unit tests (`npm test`), local server (`npm start`), browser smoke test (`npm run smoke`), icon renderer |
 | `netlify.toml` | Netlify config: publishes `app/`, runs the tests, sets security headers |
 | `docs/app.md` | How the app works, how difficulty adapts, and how to deploy it |
@@ -61,8 +62,9 @@ The orchestrator adds these automatically, and anyone working directly should do
 ## Working on the app
 
 - Plain HTML, CSS and ES modules; no build step and no runtime dependencies. Keep it that way unless the team agrees otherwise.
-- Never add analytics, ads, third-party scripts, fonts, outside links or network calls. `tests/app.test.js` enforces this.
-- **Planned, not built:** grown-up sign-in with Supabase Auth, on-device child profiles, a kid-built robot avatar and super_admin tools (`docs/build-plan.md`, `docs/decisions/`). Until the owner approves Phase 2, the rules above stand unchanged; Phase 2 will narrow the no-network rule to the kids' area and add named exceptions for `/account/` and `/admin/`. Never use a Supabase secret key.
+- **Kids' area** (everything in `app/` except `app/account/`): never add analytics, ads, third-party scripts, fonts, outside links, network calls or sign-in code. `tests/app.test.js` enforces this.
+- **Named exception:** the grown-ups account page `app/account/` may reach only the Supabase project, with the project URL and the **publishable** key. Never use a Supabase secret key or service_role anywhere. Keep supabase-js vendored and pinned (`app/account/vendor/README.md`). The service worker never caches `/account/`. Future `/admin/` tools go on a separate origin (ADR 0005 review).
+- **Built (Phase 2):** the sign-in gate, on-device child profiles and the kid-built robot avatar (`docs/app.md`). **Planned:** super_admin tools (Phase 3, `docs/build-plan.md`).
 - New questions go in `app/js/content/`, tagged with skill IDs. They go through the content review gate above before release.
 - After changing files in `app/`, run `npm test`, bump `VERSION` in `app/sw.js`, and list any new file in its `FILES` (a test checks this).
 

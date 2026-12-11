@@ -1,6 +1,9 @@
 // Cosmo's Star Academy: screens and game flow.
 import { h, mount, celebrate } from './ui.js';
-import { createStore, AVATARS, STICKERS, STARS_PER_STICKER } from './store.js';
+import { createStore, STICKERS, STARS_PER_STICKER } from './store.js';
+import { robotSvg, robotName, STYLES, COLORS, colorById } from './robot.js';
+import { showGate } from './gate.js';
+import { isSetUp } from './setup.js';
 import { CATEGORIES, categoryById, makeQuestion } from './content/index.js';
 import * as adaptive from './adaptive.js';
 import { GRADES, GRADE_LABEL, makeRng, randInt, roundLength, readsAloudByDefault, isEarly } from './util.js';
@@ -15,6 +18,16 @@ const EFFORT = ['You kept trying. That\'s how brains grow!', 'Good thinking on t
 const BREAK_AFTER = 3;
 let sessionMissions = 0;
 let installEvent = null;
+const IDLE_MS = 5 * 60 * 1000;
+let idleTimer = null;
+const ACCOUNT_URL = 'account/';
+const COSMO = { style: 'style_c', color: 'teal' };
+
+// Grown-up screens go back to kid mode after 5 minutes without a tap or key press.
+function resetIdle() { if (idleTimer) { clearTimeout(idleTimer); idleTimer = setTimeout(() => { stopIdle(); home(); }, IDLE_MS); } }
+function startIdle() { stopIdle(); idleTimer = setTimeout(() => { stopIdle(); home(); }, IDLE_MS); }
+function stopIdle() { if (idleTimer) clearTimeout(idleTimer); idleTimer = null; }
+['pointerdown', 'keydown'].forEach((ev) => window.addEventListener(ev, resetIdle, { passive: true }));
 
 // ---------- settings
 function speechOn(p) {
@@ -36,21 +49,24 @@ function topBar({ back, title, showParent = true } = {}) {
     showParent ? h('button', { class: 'icon-btn', 'aria-label': 'Grown-ups area', onclick: () => parentGate(parentArea) }, '🔒') : h('span'),
   );
 }
-const cosmo = (text, mood = '🤖') => h('div', { class: 'cosmo' }, h('div', { class: 'cosmo-face', 'aria-hidden': 'true' }, mood), h('p', { class: 'bubble' }, text));
+const cosmo = (text) => h('div', { class: 'cosmo' }, h('div', { class: 'cosmo-face' }, robotSvg(COSMO, { size: 64, label: false })), h('p', { class: 'bubble' }, text));
+const playerRobot = (p, size) => robotSvg(p.robot || COSMO, { size, label: false });
 const starCount = (p) => h('div', { class: 'stars-pill', 'aria-label': `${p.stars} stars` }, '⭐ ', String(p.stars));
 
 // ---------- welcome / players
 function home() {
+  stopIdle();
   applySettings();
+  if (!isSetUp()) return needGrownUp();
   const ps = store.profiles();
-  if (!ps.length) return welcome();
+  if (!ps.length) return noPlayers();
   mount(root,
     topBar(),
     h('main', { class: 'screen' },
       h('h1', {}, 'Who\'s flying today?'),
       h('div', { class: 'player-grid' },
-        ps.map((p) => h('button', { class: 'player-card', onclick: () => { store.setActive(p.id); play('tap'); starMap(); } },
-          h('span', { class: 'avatar', 'aria-hidden': 'true' }, p.avatar),
+        ps.map((p) => h('button', { class: 'player-card', 'aria-label': `${p.name}, ${GRADE_LABEL[p.grade]}`, onclick: () => { store.setActive(p.id); play('tap'); starMap(); } },
+          h('span', { class: 'avatar' }, playerRobot(p, 72)),
           h('span', { class: 'player-name' }, p.name),
           h('span', { class: 'player-grade' }, GRADE_LABEL[p.grade]))),
       ),
@@ -58,62 +74,134 @@ function home() {
     ));
 }
 
-function welcome() {
+function goToAccount() { location.assign(ACCOUNT_URL); }
+
+/** First launch, or the device was signed out: a grown-up has to sign in before kids can play. */
+function needGrownUp() {
+  stopIdle();
+  const msg = 'Hi! I\'m Cosmo. Ask a grown-up to get Star Academy ready for you!';
   mount(root,
     topBar({ showParent: false }),
     h('main', { class: 'screen center' },
-      h('div', { class: 'hero', 'aria-hidden': 'true' }, '🤖🚀'),
+      h('div', { class: 'hero' }, robotSvg(COSMO, { size: 120, label: false })),
       h('h1', {}, 'Welcome to Cosmo\'s Star Academy!'),
-      cosmo('Hi! I\'m Cosmo. Let\'s explore the planets and learn together!'),
-      h('p', { class: 'muted' }, 'Grown-ups: set up a player for your child. Everything stays on this device. No sign-up, no ads.'),
-      h('button', { class: 'btn primary big', 'data-autofocus': true, onclick: () => newPlayer(home) }, 'Set up a player'),
+      cosmo(msg),
+      h('button', { class: 'btn primary big', 'data-autofocus': true, onclick: () => grownUpGate(goToAccount, true) }, 'Grown-ups: start here'),
+      h('p', { class: 'muted small' }, 'Grown-ups: sign in or create a free account, then add a player for your child. Players and progress stay on this device. No ads.'),
       h('button', { class: 'link-btn', onclick: () => privacyPage(home) }, 'Privacy'),
     ));
+  speak(msg);
 }
 
-function newPlayer(back) {
-  let avatar = AVATARS[0];
-  let grade = 'K';
-  const name = h('input', { id: 'nick', type: 'text', maxlength: '16', autocomplete: 'off', autocapitalize: 'words', spellcheck: 'false', placeholder: 'e.g. Star Kid', 'data-autofocus': true });
-  const err = h('p', { class: 'error', role: 'alert' });
-  const avatarBtns = AVATARS.map((a) => h('button', { type: 'button', class: `avatar-pick${a === avatar ? ' on' : ''}`, 'aria-pressed': String(a === avatar), 'aria-label': `Avatar ${a}`, onclick: (e) => {
-    avatar = a;
-    avatarBtns.forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
-    e.currentTarget.classList.add('on'); e.currentTarget.setAttribute('aria-pressed', 'true');
-  } }, a));
-  const gradeSel = h('select', { id: 'grade', onchange: (e) => { grade = e.target.value; } },
-    GRADES.map((g) => h('option', { value: g, selected: g === grade }, GRADE_LABEL[g])));
+function noPlayers() {
+  const msg = 'Ask a grown-up to add you as a player!';
   mount(root,
-    topBar({ back, title: 'New player', showParent: false }),
-    h('main', { class: 'screen' },
-      h('h1', {}, 'New space cadet'),
-      h('form', { class: 'form', onsubmit: (e) => {
-        e.preventDefault();
-        const n = name.value.trim();
-        if (!n) { err.textContent = 'Please type a nickname.'; name.focus(); return; }
-        store.addProfile({ name: n, avatar, grade });
-        play('boost');
-        starMap();
-      } },
-        h('label', { for: 'nick' }, 'Nickname'),
-        name,
-        h('p', { class: 'muted small' }, 'Use a nickname or first name only. It is saved on this device and never sent anywhere.'),
-        h('fieldset', {}, h('legend', {}, 'Pick an avatar'), h('div', { class: 'avatar-row' }, avatarBtns)),
-        h('label', { for: 'grade' }, 'Grade (grown-ups choose)'),
-        gradeSel,
-        h('p', { class: 'muted small' }, 'Each planet starts easy and adjusts to your child as they play.'),
-        err,
-        h('button', { class: 'btn primary big', type: 'submit' }, 'Blast off! 🚀'),
-      )));
+    topBar(),
+    h('main', { class: 'screen center' },
+      h('div', { class: 'hero' }, robotSvg(COSMO, { size: 120, label: false })),
+      h('h1', {}, 'Almost ready!'),
+      cosmo(msg),
+      h('button', { class: 'btn primary big', 'data-autofocus': true, onclick: () => grownUpGate(goToAccount) }, 'Grown-ups: add a player'),
+    ));
+  speak(msg);
+}
+
+// ---------- robot builder (ADR 0009): Style -> Color -> Done, one choice per screen
+function shuffled(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = randInt(rng, 0, i); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function robotBuilder(p, { first = false } = {}) {
+  const draft = { style: p.robot ? p.robot.style : null, color: p.robot ? p.robot.color : null };
+  const order = shuffled(STYLES);
+  const exit = () => (p.robot ? starMap() : home());
+
+  function styleScreen() {
+    const msg = first && !p.robot ? `Hi ${p.name}! Let's build your robot. Pick one!` : 'Pick a robot!';
+    const previewColor = draft.color || 'orange';
+    mount(root,
+      topBar({ back: exit, title: 'My robot', showParent: false }),
+      h('main', { class: 'screen center' },
+        h('h1', {}, 'Pick a robot'),
+        cosmo(msg),
+        h('div', { class: 'style-grid', role: 'group', 'aria-label': 'Robot styles' },
+          order.map((st) => h('button', {
+            class: `style-card${draft.style === st.id ? ' on' : ''}`, 'aria-pressed': String(draft.style === st.id),
+            onclick: () => { draft.style = st.id; play('tap'); speak(st.label, { force: true }); colorScreen(); },
+          },
+          robotSvg({ style: st.id, color: previewColor }, { size: 96, label: false }),
+          h('span', { class: 'style-label' }, st.label)))),
+        h('button', { class: 'btn secondary', onclick: surprise }, '🎲 Surprise me!'),
+      ));
+    speak(msg);
+  }
+
+  function colorScreen() {
+    const preview = h('div', { class: 'robot-preview', 'aria-live': 'polite' });
+    const doneBtn = h('button', { class: `btn primary big${draft.color ? '' : ' hidden'}`, onclick: () => doneScreen() }, 'Done ✓');
+    const showPreview = () => preview.replaceChildren(robotSvg({ style: draft.style, color: draft.color || 'orange' }, { size: 140 }));
+    const swatches = COLORS.map((c) => h('button', {
+      class: `swatch${draft.color === c.id ? ' on' : ''}`, 'aria-pressed': String(draft.color === c.id), 'aria-label': c.name,
+      style: { background: c.hex },
+      onclick: (e) => {
+        draft.color = c.id;
+        swatches.forEach((b) => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+        e.currentTarget.classList.add('on'); e.currentTarget.setAttribute('aria-pressed', 'true');
+        play('tap'); speak(c.name, { force: true }); showPreview();
+        doneBtn.classList.remove('hidden');
+      },
+    }, h('span', { class: 'swatch-cue', 'aria-hidden': 'true' }, c.cue)));
+    showPreview();
+    mount(root,
+      topBar({ back: styleScreen, title: 'My robot', showParent: false }),
+      h('main', { class: 'screen center' },
+        h('h1', {}, 'Pick a color'),
+        preview,
+        h('div', { class: 'swatch-grid', role: 'group', 'aria-label': 'Robot colors' }, swatches),
+        doneBtn,
+      ));
+    speak('Pick a color!');
+  }
+
+  function surprise() {
+    draft.style = STYLES[randInt(rng, 0, STYLES.length - 1)].id;
+    draft.color = COLORS[randInt(rng, 0, COLORS.length - 1)].id;
+    play('boost');
+    doneScreen();
+  }
+
+  function doneScreen() {
+    store.setRobot(p.id, draft);
+    const msg = `Wow! Your ${colorById(draft.color).name.toLowerCase()} robot looks great, ${p.name}!`;
+    celebrate(16);
+    mount(root,
+      topBar({ back: colorScreen, title: 'My robot', showParent: false }),
+      h('main', { class: 'screen center' },
+        h('h1', {}, 'This is you!'),
+        h('div', { class: 'robot-preview big' }, robotSvg(draft, { size: 170 })),
+        h('p', { class: 'bubble' }, msg),
+        h('div', { class: 'btn-row' },
+          h('button', { class: 'btn primary big', 'data-autofocus': true, onclick: () => { play('boost'); starMap(); } }, 'Blast off! 🚀'),
+          h('button', { class: 'btn secondary', onclick: styleScreen }, 'Change it')),
+      ));
+    speak(msg);
+  }
+
+  styleScreen();
 }
 
 // ---------- star map
 function starMap() {
+  stopIdle();
+  if (!isSetUp()) return needGrownUp();
   const p = store.active();
   if (!p) return home();
   applySettings();
+  if (!p.robot) return robotBuilder(p, { first: true });
   mount(root,
-    topBar({ back: home, title: `${p.avatar} ${p.name}` }),
+    topBar({ back: home, title: h('span', { class: 'title-robot' }, playerRobot(p, 30), ' ', p.name) }),
     h('main', { class: 'screen' },
       h('div', { class: 'map-head' }, h('h1', {}, 'Star Map'), starCount(p)),
       cosmo(isEarly(p.grade) ? 'Tap a planet to start a mission!' : 'Pick a destination. Each mission is a few questions.'),
@@ -126,12 +214,16 @@ function starMap() {
             h('span', { class: 'planet-subject' }, c.subject),
             h('span', { class: 'level-dots', 'aria-hidden': 'true' }, [1, 2, 3, 4, 5].map((i) => h('span', { class: i <= lvl ? 'dot on' : 'dot' }))));
         })),
-      h('button', { class: 'btn secondary', onclick: stickerBook }, `🌟 Sticker book (${p.stickers.length})`),
+      h('div', { class: 'btn-row' },
+        h('button', { class: 'btn secondary', onclick: stickerBook }, `🌟 Sticker book (${p.stickers.length})`),
+        h('button', { class: 'btn secondary', 'aria-label': `My robot: ${robotName(p.robot)}. Change it`, onclick: () => robotBuilder(p) }, '🎨 My robot')),
     ));
 }
 
 // ---------- missions
 function startMission(catId) {
+  // A signed-out device lets the child finish the mission they are on, then asks for a grown-up.
+  if (!isSetUp()) return needGrownUp();
   const p = store.active();
   const mission = { catId, n: roundLength(p.grade), i: 0, stars: 0, firstTry: 0, startLevel: adaptive.levelOf(p.ratings[catId]), recent: [], stickers: [] };
   nextQuestion(mission);
@@ -289,7 +381,7 @@ function missionEnd(m) {
     h('main', { class: 'screen center' },
       h('div', { class: 'hero', 'aria-hidden': 'true' }, boosted ? '🚀✨' : '🌟'),
       h('h1', {}, boosted ? 'Rocket boost!' : 'Mission complete!'),
-      cosmo(msg, boosted ? '🤩' : '🤖'),
+      cosmo(msg),
       h('p', { class: 'big-stars' }, `⭐ × ${m.stars}`),
       m.stickers.length ? h('div', { class: 'new-sticker' }, h('p', {}, 'New sticker!'), h('span', { class: 'sticker big' }, m.stickers.join(' '))) : null,
       sessionMissions >= BREAK_AFTER && sessionMissions % BREAK_AFTER === 0
@@ -316,29 +408,19 @@ function stickerBook() {
 }
 
 // ---------- grown-ups
-function parentGate(onPass) {
+function grownUpGate(onPass, firstLaunch = false) {
   stopSpeaking();
-  const a = randInt(rng, 6, 9);
-  const b = randInt(rng, 6, 9);
-  const input = h('input', { id: 'gate', type: 'text', inputmode: 'numeric', pattern: '[0-9]*', autocomplete: 'off', 'data-autofocus': true });
-  const err = h('p', { class: 'error', role: 'alert' });
-  mount(root,
-    topBar({ back: home, title: 'Grown-ups only', showParent: false }),
-    h('main', { class: 'screen' },
-      h('h1', {}, 'Grown-ups only'),
-      h('p', {}, 'To continue, please answer:'),
-      h('form', { class: 'form', onsubmit: (e) => {
-        e.preventDefault();
-        if (Number(input.value) === a * b) onPass();
-        else { err.textContent = 'That\'s not right. Please try again.'; input.value = ''; input.focus(); }
-      } },
-        h('label', { for: 'gate', class: 'gate-q' }, `What is ${a} × ${b}?`), input, err,
-        h('button', { class: 'btn primary', type: 'submit' }, 'Continue')),
-    ));
+  showGate(root, {
+    header: topBar({ back: home, title: 'Grown-ups only', showParent: false }),
+    onPass,
+    note: firstLaunch ? 'Next you\'ll sign in or create an account. You must be a parent or guardian, 18 or older.' : null,
+  });
 }
+const parentGate = grownUpGate;
 
 function parentArea() {
   applySettings();
+  startIdle();
   const ps = store.profiles();
   const s = store.settings;
   const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -348,9 +430,12 @@ function parentArea() {
     h('main', { class: 'screen' },
       h('h1', {}, 'Grown-ups area'),
       h('section', { class: 'card' },
-        h('h2', {}, 'Players'),
-        ps.length ? ps.map((p) => playerReport(p)) : h('p', { class: 'muted' }, 'No players yet.'),
-        h('button', { class: 'btn primary', onclick: () => newPlayer(parentArea) }, '➕ Add a player')),
+        h('h2', {}, 'Account and players'),
+        h('p', {}, 'Add or remove players, sign out, or delete data on your account page. It needs the internet.'),
+        h('button', { class: 'btn primary', onclick: goToAccount }, '👤 Account and players')),
+      h('section', { class: 'card' },
+        h('h2', {}, 'Progress'),
+        ps.length ? ps.map((p) => playerReport(p)) : h('p', { class: 'muted' }, 'No players yet.')),
       h('section', { class: 'card' },
         h('h2', {}, 'Settings'),
         h('label', { for: 'speech' }, 'Read questions aloud'),
@@ -365,12 +450,9 @@ function parentArea() {
             : isIOS ? h('p', {}, 'On iPhone or iPad: tap the Share button ', h('span', { 'aria-hidden': 'true' }, '⬆️'), ' in Safari, then "Add to Home Screen".')
               : h('p', {}, 'Use your browser menu and choose "Install app" or "Add to Home screen".')),
       h('section', { class: 'card' },
-        h('h2', {}, 'Privacy & data'),
-        h('p', {}, 'All progress is stored only on this device. Nothing is sent to us or anyone else. No ads, no tracking.'),
-        h('button', { class: 'link-btn', onclick: () => privacyPage(parentArea) }, 'Read the privacy notice'),
-        h('button', { class: 'btn danger', onclick: () => {
-          if (confirm('Delete ALL players and progress on this device? This cannot be undone.')) { store.deleteAll(); home(); }
-        } }, '🗑️ Delete all data')),
+        h('h2', {}, 'Privacy'),
+        h('p', {}, 'Players and progress are stored only on this device. No ads, no tracking.'),
+        h('button', { class: 'link-btn', onclick: () => privacyPage(parentArea) }, 'Read the privacy notice')),
       h('button', { class: 'btn secondary', onclick: home }, 'Done'),
     ));
 }
@@ -393,14 +475,13 @@ function playerReport(p) {
     parentArea();
   } }, GRADES.map((g) => h('option', { value: g, selected: g === p.grade }, GRADE_LABEL[g])));
   return h('div', { class: 'report' },
-    h('h3', {}, `${p.avatar} ${p.name}`),
+    h('h3', {}, p.name),
     h('p', { class: 'muted small' }, `⭐ ${p.stars} stars · ${p.missions} missions · ${p.stickers.length} stickers`),
     h('div', { class: 'row' }, h('span', {}, 'Grade: '), gradeSel),
     h('div', { class: 'table-wrap' }, h('table', {},
       h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Subject'), h('th', { scope: 'col' }, 'Level'), h('th', { scope: 'col' }, 'First-try'), h('th', { scope: 'col' }, 'Answered'), h('th', { scope: 'col' }, 'Note'))),
       h('tbody', {}, rows))),
-    h('p', { class: 'muted small' }, 'Level adjusts automatically within the grade: up after correct answers, down after misses. "First-try" is the share answered right without a hint.'),
-    h('button', { class: 'btn danger small', onclick: () => { if (confirm(`Delete ${p.name} and all their progress?`)) { store.deleteProfile(p.id); parentArea(); } } }, `Delete ${p.name}`));
+    h('p', { class: 'muted small' }, 'Level adjusts automatically within the grade: up after correct answers, down after misses. "First-try" is the share answered right without a hint.'));
 }
 
 function privacyPage(back) {
@@ -408,13 +489,19 @@ function privacyPage(back) {
     topBar({ back, title: 'Privacy', showParent: false }),
     h('main', { class: 'screen prose' },
       h('h1', {}, 'Privacy notice'),
-      h('p', {}, 'Cosmo\'s Star Academy is made for children in Pre-K through grade 5. We designed it to collect no personal information.'),
+      h('p', {}, 'Cosmo\'s Star Academy is made for children in Pre-K through grade 5. Children never sign in and never give us personal information.'),
+      h('h2', {}, 'Grown-up account'),
       h('ul', {},
-        h('li', {}, 'No accounts, no email, no sign-up.'),
-        h('li', {}, 'A player\'s nickname, avatar, grade and progress are saved only in this browser on this device (local storage). They are never sent to us or anyone else.'),
+        h('li', {}, 'A parent or guardian (18 or older) signs in once per device with an email and password or with Google. Our sign-in provider, Supabase, stores the grown-up\'s email address, a protected password and an account role.'),
+        h('li', {}, 'With Google sign-in, Google shares the grown-up\'s name, email address and profile picture link with Supabase. We do not show or use the name or picture.'),
+        h('li', {}, 'This device keeps only a "set up" note with the account number and the date. Kid mode never sees the email address or sign-in tokens.')),
+      h('h2', {}, 'Children\'s players'),
+      h('ul', {},
+        h('li', {}, 'A player is a nickname, a grade, a robot (style and color) and progress. They are saved only in this browser on this device (local storage) and are never sent to our servers.'),
         h('li', {}, 'No ads, no analytics, no tracking, no third-party scripts, and no links out of the game for children.'),
+        h('li', {}, 'Our web host (Netlify) automatically records the IP address of every device that loads the app, as all websites do. We do not use it to identify anyone.'),
         h('li', {}, 'Read-aloud uses your device\'s built-in voice. Some devices may use their own online voice service; see your device settings.'),
-        h('li', {}, 'You can delete a player or all data at any time in the Grown-ups area. Clearing your browser data also removes it.')),
+        h('li', {}, 'A grown-up can delete a player or all data at any time on the account page. Clearing your browser data also removes it.')),
       h('p', { class: 'muted small' }, 'This notice describes the app as built. Have it reviewed by qualified counsel before public launch.'),
       h('button', { class: 'btn secondary', onclick: back }, 'Back'),
     ));
@@ -425,4 +512,4 @@ window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); inst
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
 }
-if (store.active()) starMap(); else home();
+if (isSetUp() && store.active()) starMap(); else home();
