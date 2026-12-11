@@ -1,7 +1,7 @@
 // Service worker: caches the kids' game so it works offline after the first visit.
 // Bump VERSION whenever any file changes; tests check that every kids' file is listed.
 // The grown-ups account page (account/) is never cached: it always goes to the network.
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `cosmo-${VERSION}`;
 const ACCOUNT_PATH = new URL('./account/', self.location.href).pathname;
 const FILES = [

@@ -19,6 +19,8 @@ const EFFORT = ['You kept trying. That\'s how brains grow!', 'Good thinking on t
 const BREAK_AFTER = 3;
 let sessionMissions = 0;
 let installEvent = null;
+let updateWaiting = false;
+const reloadIfUpdated = () => { if (updateWaiting) { location.reload(); return true; } return false; };
 const IDLE_MS = 5 * 60 * 1000;
 let idleTimer = null;
 const ACCOUNT_URL = 'account/';
@@ -56,6 +58,7 @@ const starCount = (p) => h('div', { class: 'stars-pill', 'aria-label': `${p.star
 
 // ---------- welcome / players
 function home() {
+  if (reloadIfUpdated()) return;
   stopIdle();
   applySettings();
   if (!isSetUp()) return needGrownUp();
@@ -195,6 +198,7 @@ function robotBuilder(p, { first = false } = {}) {
 
 // ---------- star map
 function starMap() {
+  if (reloadIfUpdated()) return;
   stopIdle();
   if (!isSetUp()) return needGrownUp();
   const p = store.active();
@@ -514,6 +518,14 @@ function privacyPage(back) {
 // ---------- start
 window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; });
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  // When a new version of the app takes over, reload to it at the next safe moment
+  // (a menu screen, never in the middle of a mission).
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    updateWaiting = true;
+    if (!document.querySelector('.screen.play')) location.reload();
+  });
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').then((r) => r.update()).catch(() => {}));
 }
 if (isSetUp() && store.active()) starMap(); else home();
