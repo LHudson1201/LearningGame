@@ -110,7 +110,7 @@ The ADRs were reviewed (see `docs/decisions/README.md`). Changes that affect thi
 - **Art:** an original robot built on Cosmo, with amber eyes and an egg body in every color. Run a trademark search on "Cosmo" (Cozmo risk) before launch.
 
 ## Open questions for the owner
-1. ~~Supabase project URL~~ `https://theaohgwehultqzpbvmg.supabase.co` (given 2026-12-11). Still open: region; plan (free vs paid affects SMTP limits, leaked-password protection, log retention).
+1. ~~Supabase project URL~~ `https://theaohgwehultqzpbvmg.supabase.co` (given 2026-12-11). Production site `https://cosmosstaracademy.netlify.app` and Google client created (2026-12-11). Still open: region; plan (free vs paid affects SMTP limits, leaked-password protection, log retention).
 2. Google Cloud OAuth client: who owns it; production domain (custom domain or `*.netlify.app`).
 3. Is a server-only secret ever acceptable? Supabase secret key: **no** (ADR 0004). Phase 3 needs an AI provider key and a GitHub token, which are different secrets; confirm they're acceptable in Netlify env vars.
 4. Account deletion without a secret key: SQL function (option A) or owner deletes by hand (option B)?
