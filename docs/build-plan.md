@@ -34,7 +34,7 @@ First launch ──> Grown-ups: sign in / create account (email+password or Goog
 
 **Owner tasks** (none of these values go in the repo except the URL and publishable key):
 1. Create a Supabase project (choose region); turn on MFA for your Supabase dashboard account.
-2. Confirm the project uses **asymmetric JWT signing keys** and **publishable/secret API keys**; the project URL is `https://theaohgwehultqzpbvmg.supabase.co` (recorded 2026-12-11); note the publishable key when the build starts. Don't copy the secret key anywhere.
+2. Confirm the project uses **asymmetric JWT signing keys** and **publishable/secret API keys**; the project URL is `https://theaohgwehultqzpbvmg.supabase.co` (recorded 2026-12-11); the publishable key is recorded in `knowledge/supabase-auth-engineer/project-settings.md` (2026-12-11). Don't copy the secret key anywhere.
 3. Auth settings: Site URL = production URL; redirect allow list (exact `/account/` and `/account/reset-password.html` for production and `http://localhost:8080`); email confirmation on; JWT expiry ≤ 1 h; custom SMTP; email templates in plain, friendly parent language.
 4. Google Cloud: OAuth consent screen (app name, support email, privacy policy URL), Web OAuth client with origins = production + localhost, redirect URI = `https://theaohgwehultqzpbvmg.supabase.co/auth/v1/callback`; paste client ID/secret into Supabase → Providers → Google.
 5. Netlify env vars: `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`.
